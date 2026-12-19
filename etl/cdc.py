@@ -171,6 +171,7 @@ def apply_event(state, table, r):
             ),
             "REVERSED_TIME",
         )
+    # Replace state only after replay, ordering, operation, and field checks pass.
     state[table][k] = merged
     return "applied"
 
