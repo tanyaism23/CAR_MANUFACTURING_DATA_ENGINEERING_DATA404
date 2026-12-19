@@ -1,7 +1,5 @@
 # AutoPulse360 design and data dictionary
 
-> **Current deployment:** this document preserves the source contract, data model and original design rationale. The active runtime is the EC2 + PySpark + S3 Iceberg + Glue Catalog + Athena + Streamlit architecture described in [the deployed architecture](../architecture/lakehouse.md). Managed Glue ETL, Redshift and QuickSight in the original target narrative below are not part of the verified deployment.
-
 ## High-level design
 
 ![Approved design](../architecture/pro_arc.jpeg)
