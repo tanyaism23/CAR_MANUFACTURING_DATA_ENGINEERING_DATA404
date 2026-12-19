@@ -1,0 +1,264 @@
+{
+  "StartAt": "Initialize",
+  "TimeoutSeconds": 4500,
+  "States": {
+    "Initialize": {
+      "Type": "Task",
+      "Resource": "${controller}",
+      "Parameters": {
+        "batch.$": "$.batch",
+        "run.$": "$$.Execution.Name",
+        "action": "start"
+      },
+      "ResultPath": "$",
+      "TimeoutSeconds": 300,
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.ServiceException",
+            "Lambda.AWSLambdaException",
+            "Lambda.SdkClientException",
+            "Lambda.TooManyRequestsException",
+            "Glue.ConcurrentRunsExceededException"
+          ],
+          "IntervalSeconds": 5,
+          "MaxAttempts": 2,
+          "BackoffRate": 2
+        }
+      ],
+      "Next": "RunSpark",
+      "Catch": [
+        {
+          "ErrorEquals": [
+            "States.ALL"
+          ],
+          "ResultPath": "$.failure",
+          "Next": "RecordFailure"
+        }
+      ]
+    },
+    "VerifySilver": {
+      "Type": "Task",
+      "Resource": "${controller}",
+      "Parameters": {
+        "batch.$": "$.batch",
+        "run.$": "$$.Execution.Name",
+        "action": "verify",
+        "source_run.$": "$.source_run"
+      },
+      "ResultPath": null,
+      "TimeoutSeconds": 300,
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.ServiceException",
+            "Lambda.AWSLambdaException",
+            "Lambda.SdkClientException",
+            "Lambda.TooManyRequestsException",
+            "Glue.ConcurrentRunsExceededException"
+          ],
+          "IntervalSeconds": 5,
+          "MaxAttempts": 2,
+          "BackoffRate": 2
+        }
+      ],
+      "Next": "Commit",
+      "Catch": [
+        {
+          "ErrorEquals": [
+            "States.ALL"
+          ],
+          "ResultPath": "$.failure",
+          "Next": "RecordFailure"
+        }
+      ]
+    },
+    "Commit": {
+      "Type": "Task",
+      "Resource": "${controller}",
+      "Parameters": {
+        "batch.$": "$.batch",
+        "run.$": "$$.Execution.Name",
+        "action": "commit",
+        "replay.$": "$.replay"
+      },
+      "ResultPath": null,
+      "TimeoutSeconds": 300,
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.ServiceException",
+            "Lambda.AWSLambdaException",
+            "Lambda.SdkClientException",
+            "Lambda.TooManyRequestsException",
+            "Glue.ConcurrentRunsExceededException"
+          ],
+          "IntervalSeconds": 5,
+          "MaxAttempts": 2,
+          "BackoffRate": 2
+        }
+      ],
+      "Next": "Publish",
+      "Catch": [
+        {
+          "ErrorEquals": [
+            "States.ALL"
+          ],
+          "ResultPath": "$.failure",
+          "Next": "RecordFailure"
+        }
+      ]
+    },
+    "Publish": {
+      "Type": "Task",
+      "Resource": "${controller}",
+      "Parameters": {
+        "batch.$": "$.batch",
+        "run.$": "$$.Execution.Name",
+        "action": "finish"
+      },
+      "ResultPath": "$",
+      "TimeoutSeconds": 300,
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "States.ALL"
+          ],
+          "IntervalSeconds": 10,
+          "MaxAttempts": 1
+        }
+      ],
+      "Next": "Done",
+      "Catch": [
+        {
+          "ErrorEquals": [
+            "States.ALL"
+          ],
+          "ResultPath": "$.failure",
+          "Next": "RecordFailure"
+        }
+      ]
+    },
+    "Done": {
+      "Type": "Succeed"
+    },
+    "RecordFailure": {
+      "Type": "Task",
+      "Resource": "${controller}",
+      "Parameters": {
+        "batch.$": "$.batch",
+        "run.$": "$$.Execution.Name",
+        "action": "fail",
+        "error.$": "$.failure"
+      },
+      "ResultPath": null,
+      "TimeoutSeconds": 300,
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.ServiceException",
+            "Lambda.AWSLambdaException",
+            "Lambda.SdkClientException",
+            "Lambda.TooManyRequestsException",
+            "Glue.ConcurrentRunsExceededException"
+          ],
+          "IntervalSeconds": 5,
+          "MaxAttempts": 2,
+          "BackoffRate": 2
+        }
+      ],
+      "Next": "Failed"
+    },
+    "Failed": {
+      "Type": "Fail",
+      "Error": "BatchFailed"
+    },
+    "RunSpark": {
+      "Type": "Task",
+      "Resource": "${controller}",
+      "Parameters": {
+        "batch.$": "$.batch",
+        "run.$": "$$.Execution.Name",
+        "action": "launch"
+      },
+      "ResultPath": "$.command",
+      "TimeoutSeconds": 300,
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.ServiceException",
+            "Lambda.AWSLambdaException",
+            "Lambda.SdkClientException",
+            "Lambda.TooManyRequestsException",
+            "Glue.ConcurrentRunsExceededException"
+          ],
+          "IntervalSeconds": 5,
+          "MaxAttempts": 2,
+          "BackoffRate": 2
+        }
+      ],
+      "Next": "WaitForSpark",
+      "Catch": [
+        {
+          "ErrorEquals": [
+            "States.ALL"
+          ],
+          "ResultPath": "$.failure",
+          "Next": "RecordFailure"
+        }
+      ]
+    },
+    "WaitForSpark": {
+      "Type": "Wait",
+      "Seconds": 8,
+      "Next": "CheckSpark"
+    },
+    "CheckSpark": {
+      "Type": "Task",
+      "Resource": "${controller}",
+      "Parameters": {
+        "batch.$": "$.batch",
+        "run.$": "$$.Execution.Name",
+        "action": "poll",
+        "id.$": "$.command.id"
+      },
+      "ResultPath": "$.check",
+      "TimeoutSeconds": 300,
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.ServiceException",
+            "Lambda.AWSLambdaException",
+            "Lambda.SdkClientException",
+            "Lambda.TooManyRequestsException",
+            "Glue.ConcurrentRunsExceededException"
+          ],
+          "IntervalSeconds": 5,
+          "MaxAttempts": 2,
+          "BackoffRate": 2
+        }
+      ],
+      "Next": "Completed",
+      "Catch": [
+        {
+          "ErrorEquals": [
+            "States.ALL"
+          ],
+          "ResultPath": "$.failure",
+          "Next": "RecordFailure"
+        }
+      ]
+    },
+    "Completed": {
+      "Type": "Choice",
+      "Choices": [
+        {
+          "Variable": "$.check.done",
+          "BooleanEquals": true,
+          "Next": "VerifySilver"
+        }
+      ],
+      "Default": "WaitForSpark"
+    }
+  }
+}

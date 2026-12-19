@@ -124,10 +124,14 @@ def handler(event, context):
             **guard,
         )
 
+    if scope=="ec2" and action in ("launch","poll"):
+        from orchestration.ec2_control import command
+        require(control.get("owner")==run and day in DAYS,"LockLost")
+        return command(event)
     if action == "start":
         replay = authorize(control, day, run)
         validate(s3, bucket, day)
-        control.update(owner=run, started=str(utc()))
+        control.update(owner=run, started=str(utc()), dirty=True)
         save(k, control, **condition)
         save(prefix + "/start.json", dict(log, status="RUNNING", replay=replay))
         print(json.dumps(log, default=str))
@@ -165,6 +169,9 @@ def handler(event, context):
         require(control.get("owner") == run, "LockLost")
         proof = json.loads(get(s3, bucket, prefix + "/verification.json"))
         require(proof["status"] == "PASS", "ReconciliationFailure")
+        if scope=="ec2":
+            from orchestration.ec2_control import gold_proof
+            log["gold"]=gold_proof(s3,bucket,run,day,wg)
         if scope == "full":
             from etl.redshift import verify_live
 
@@ -193,11 +200,12 @@ def handler(event, context):
             control.get("owner") == run and control.get("last_run") == run, "LockLost"
         )
         log.update(
-            refresh=refresh(run) if scope == "full" else "SILVER_ONLY", status="PASS"
+            refresh=refresh(run) if scope == "full" else ("ATHENA_GOLD" if scope=="ec2" else "SILVER_ONLY"), status="PASS"
         )
         save(prefix + "/final.json", log)
         control.pop("owner")
         control["finished"] = run
+        control["dirty"]=False
         save(k, control, **condition)
     else:
         raise ValueError("Unknown action")

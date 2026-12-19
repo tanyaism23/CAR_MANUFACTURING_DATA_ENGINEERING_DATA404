@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 
-def definition():
+def definition(ec2=False):
     states = {}
     retry = [
         {
@@ -105,10 +105,20 @@ def definition():
     )
     del states["RecordFailure"]["Catch"]
     states["Failed"] = {"Type": "Fail", "Error": "BatchFailed"}
+    if ec2:
+        for name in ["Replay","Silver","Gold","GoldEnabled"]:
+            del states[name]
+        states["Initialize"]["Next"]="RunSpark"
+        task("RunSpark",function,dict(common,action="launch"),"WaitForSpark","$.command")
+        states["WaitForSpark"]=dict(Type="Wait",Seconds=8,Next="CheckSpark")
+        task("CheckSpark",function,dict(common,action="poll",**{"id.$":"$.command.id"}),"Completed","$.check")
+        states["Completed"]=dict(Type="Choice",Choices=[dict(Variable="$.check.done",BooleanEquals=True,Next="VerifySilver")],Default="WaitForSpark")
+        states["VerifySilver"]["Next"]="Commit"
     return dict(StartAt="Initialize", TimeoutSeconds=4500, States=states)
 
 
 if __name__ == "__main__":
+    Path("orchestration/ec2.asl.json").write_text(json.dumps(definition(True),indent=2)+"\n")
     Path("orchestration/state_machine.asl.json").write_text(
         json.dumps(definition(), indent=2) + "\n"
     )

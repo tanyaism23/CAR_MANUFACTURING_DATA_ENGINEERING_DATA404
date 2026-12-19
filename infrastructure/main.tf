@@ -9,8 +9,12 @@ resource "aws_lambda_function" "control" {
   memory_size      = 256
   environment {
     variables = {
-      SCOPE     = local.scope
-      DATABASE  = local.db
+      SCOPE     = local.use_runner ? "ec2" : local.scope
+      RUNNER    = local.use_runner ? aws_instance.runner[0].id : ""
+      DOCUMENT  = local.use_runner ? aws_ssm_document.pipeline[0].name : ""
+      ETL_LOG   = aws_cloudwatch_log_group.service["output"].name
+      GOLD      = local.gold_db
+      DATABASE  = local.use_runner ? "${local.test_db}_ec2" : local.db
       BUCKET    = aws_s3_bucket.lake.id
       WG        = aws_athena_workgroup.verify.name
       WAREHOUSE = var.full ? local.name : ""
@@ -25,7 +29,7 @@ resource "aws_sfn_state_machine" "pipeline" {
   name     = local.name
   role_arn = aws_iam_role.service["workflow"].arn
   type     = "STANDARD"
-  definition = templatefile("${path.module}/../orchestration/state_machine.asl.json", {
+  definition = templatefile("${path.module}/../orchestration/${local.use_runner ? "ec2" : "state_machine"}.asl.json", {
     controller = aws_lambda_function.control.arn
     silver     = local.scope == "catalog_test" ? "disabled" : aws_glue_job.pipeline["bronze_to_silver"].name
     gold       = var.full ? aws_glue_job.pipeline["silver_to_gold"].name : "disabled"
@@ -51,7 +55,7 @@ resource "aws_cloudwatch_event_target" "batch" {
 }
 output "bucket" { value = aws_s3_bucket.lake.id }
 output "machine" { value = aws_sfn_state_machine.pipeline.arn }
-output "database" { value = local.db }
-output "scope" { value = local.scope }
+output "database" { value = local.use_runner ? "${local.test_db}_ec2" : local.db }
+output "scope" { value = local.use_runner ? "ec2" : local.scope }
 output "jobs" { value = [for j in aws_glue_job.pipeline : j.name] }
 output "warehouse" { value = var.full ? aws_redshiftserverless_workgroup.gold[0].endpoint[0].address : null }

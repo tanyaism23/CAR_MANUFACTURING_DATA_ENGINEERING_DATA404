@@ -16,6 +16,22 @@ variable "datasets" {
   type    = list(string)
   default = []
 }
+variable "enable_ec2_runner" {
+  type    = bool
+  default = true
+}
+variable "runner_instance_type" {
+  type    = string
+  default = "t3.small"
+}
+variable "runner_disk_gib" {
+  type    = number
+  default = 30
+}
+variable "runner_subnet_id" {
+  type    = string
+  default = "subnet-093fa8e91153c1582"
+}
 locals {
   name      = "${var.project}-${var.environment}"
   scope     = var.full ? "full" : (var.catalog_test ? "catalog_test" : "silver")

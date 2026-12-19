@@ -1,3 +1,5 @@
+> Current deployed architecture and verified results are documented in [the EC2 deployment report](../reports/deployment.md). Earlier Redshift and QuickSight material below describes the original implementation. The running instance is t3.small.
+
 # Requirements and evidence
 
 Verified means the indicated scope was exercised with the supplied data. Implemented means code exists but its target service was unavailable. Local tests live in tests/test_pipeline.py, tests/test_gold.py and tests/test_deployment.py. [Test summary](../reports/tests.txt) · [Local reports](../reports/reconciliation.json) · [AWS verification](../reports/deployment.md).

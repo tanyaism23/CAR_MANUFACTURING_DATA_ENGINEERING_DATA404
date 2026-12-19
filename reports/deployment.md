@@ -1,53 +1,47 @@
-# AutoPulse360 verification · 19 December 2026
+# Verified EC2 lakehouse deployment
 
-**Partial AWS deployment.** The permitted integration stack is live in Sydney. Python, Apache Spark and Iceberg ran on the development machine against S3 and Glue Data Catalog. The managed Glue job did not run. All five AWS validation executions passed, including a second replay after the final Lambda update.
+The revised cloud pipeline is operational in ap-southeast-2. EC2 runs PySpark, S3 stores Silver and Gold Iceberg v2 tables, Athena queries the star, and Streamlit serves the dashboard. The original Silver catalog and raw CSVs remain preserved.
 
-## Deployed and checked
+## Dashboard
 
-- Default AWS profile in ap-southeast-2. Exact caller ARN, resource ARNs, bucket name, table locations, snapshot IDs, run history and checkpoint are in the private workspace file reports/live/deployment.json. That file and raw histories are excluded from the repository archive. Regenerate with `python -m scripts.verify_deployment` in the original workspace.
-- Project resources use the autopulse360-demo prefix. Terraform created the lake, service roles and scoped policies, Catalog database autopulse360_demo_silver, Athena workgroup, controller Lambda, Standard state machine, disabled EventBridge rule and target, log groups, metric filters and execution failure alarm. The final plan found no drift. A separate full preview had no destroys and was not applied.
-- All four S3 public access blocks were true. AES256 encryption and versioning were enabled. Every original CSV was read back and its SHA-256, ordered headers and row count rechecked. Three pinned manifests were verified. The prefixes are bronze/batch=DAY1, DAY2 and DAY3, silver/catalog_test, manifests, audit, checkpoints, scripts and athena-results.
-- Each of the seven Glue tables referenced Iceberg format-version 2 metadata with a current snapshot. Final physical counts are calendar 75, vehicle 20, model 4, plant 2, dealer 3, production 20 and sales 17. Active counts exclude one deleted order and two cancelled invoices.
-- Lambda was Active. The Step Functions and Lambda log groups contained streams with recorded events. The alarm reported OK. The EventBridge rule was DISABLED. No recurring execution was activated. The checkpoint indicates DAY3 finished and contains no active owner.
+Open http://localhost:8501 on the demonstration computer while its authenticated SSM tunnel is active. The app executes on EC2. The local computer only supplies the browser and secure tunnel. Reconnect with scripts/dashboard.ps1. This is private access, not a public website. Other viewers need authorized AWS access and their own tunnel.
 
-## AWS evidence
+Streamlit AppTest ran on EC2 against live Athena data with zero errors or exceptions. It displayed 19 completed vehicles, 15 sales, INR 22,059,000 revenue, 4/19 inspection coverage and a 61.25-day inventory aging proxy. The HTTP health endpoint returned ok. Visual browser layout inspection remains unverified.
 
-All rows below are Silver-only checks in Athena engine v3. Execution durations exclude the local Spark phase. The final two rows are batch-level rechecks with no additional writes to business tables. The local reducer independently processed all seven Day 3 events again with zero changes.
+## Infrastructure and limitations
 
-| Batch | Execution name | Athena query ID | Seconds | Completed | Active sales | Net INR |
-|---|---|---|---:|---:|---:|---:|
-| DAY1 | DAY1-7dd1a8bcc88c4b38a4ec0be12ea40a57 | 47f13eb0-8a64-4040-b90b-8b8b73e64454 | 8.085 | 18 | 13 | 18,478,500 |
-| DAY2 | DAY2-b56d4100e7024366a8e3d9a84d38f893 | 4a72b3db-3689-4fbf-87e1-d634fc6767d1 | 6.137 | 20 | 14 | 20,376,000 |
-| DAY3 | DAY3-801954682f5945668aa1f36b4371f85d | 213796b0-a46a-47e1-a958-45911588a33b | 6.359 | 19 | 15 | 22,059,000 |
-| DAY3 replay | DAY3-99272ac335724f7ab22a623ad33e0614 | ef56a28c-7002-48e9-9c60-3375d63abf79 | 6.088 | 19 | 15 | 22,059,000 |
-| DAY3 replay | DAY3-0c511f95792143baa03807185c823be8 | acdefafc-02f9-4a84-966c-f0ee18e0ea44 | 7.568 | 19 | 15 | 22,059,000 |
+The t3.medium launch failed with InvalidParameterCombination because it was not eligible for this account's Free Tier. The lower-cost eligible t3.small is running with a 30 GiB encrypted disk, 2 GiB swap, IMDSv2 required, no inbound security group rules, standard CPU credits, and basic monitoring. Its identifier is i-0b3d1c1d3adb6284f. The original estimate is an upper planning allowance. Actual bill and available credits have not been independently measured.
 
-## Local Gold verification
+One outbound public IPv4 address supports package installation and SSM. The dashboard binds to loopback. SSM encrypts access. No NAT gateway, load balancer, additional warehouse, or recurring schedule was enabled.
 
-17 automated tests passed. The offline SQL and local PySpark star matched field by field. The test warehouse held 76 dates, 21 vehicles, 3 plants, 4 dealers and 3 defect members, including unknown members, with 19 production facts and 15 sales facts. The SQL staging regression used DuckDB with adapted temporary table DDL. No Redshift transaction, warehouse endpoint, database or QuickSight URL was verified.
+The supplied dataset fits this small instance. Gold tables are replaced individually only when their candidate rows differ. There is no cross-table Iceberg transaction. A failed or running batch blocks the Streamlit dashboard through a checkpoint gate, but direct Athena readers can observe intermediate changes. Large-scale production workloads require distributed staging and stronger publication controls.
 
-| KPI at 17 December 2026 | Result |
-|---|---:|
-| Completed units | 19 |
-| Work hours per unit | 17.13 |
-| Mean elapsed hours across 17 timed orders | 62.06 |
-| Inspection coverage | 4 of 19 (21.05%) |
-| First-pass yield among inspected orders | 25% |
-| Defects per 100 inspected units | 125 |
-| Rework hours per inspected unit | 1.875 |
-| Vehicles sold | 15 |
-| Gross INR | 22,750,000 |
-| Discount INR | 691,000 |
-| Net INR | 22,059,000 |
-| Average positive selling price INR | 1,470,600 |
-| Discount rate | 3.04% |
-| Mean production-to-sale days | 9.67 |
-| Unsold proxy | 4 vehicles averaging 61.25 days |
+## Verification
 
-## Remaining service restrictions
+Seven isolated EC2 Silver tables and exactly five Gold dimensions plus two facts were verified through Glue metadata as Iceberg v2. Athena verified each Gold table count, joined facts and KPI values. CloudWatch has Lambda, workflow and SSM ETL log streams. The original 17 tests and two new regression checks passed, 19 total. An EC2 quarantine probe wrote DUPLICATE_EVENT and BAD_VIN to quarantine/test-only without changing source records.
 
-AWS reported an active Free account plan. The Glue CreateJob request returned AccessDeniedException at account level even though IAM simulation allowed CreateJob. GetJob confirmed that no job existed. The desired managed names are autopulse360-demo-bronze-to-silver and autopulse360-demo-silver-to-gold. The second job requires the full mode. No managed job ID is available.
+| Batch | Execution | SSM command | Revenue INR | Changed Gold tables |
+|---|---|---|---:|---|
+| DAY1 | DAY1-729c4006deb94081a31d5652622083a8 | 44a61ffd-ddd9-4c91-a341-6f46ced89b14 | 18478500.00 | dim_date, dim_vehicle, dim_plant, dim_dealer, dim_defect, fact_production, fact_sales |
+| DAY2 | DAY2-d22b72b967124d579adde4f50a9cb14d | be5bc018-38cf-4eb7-86bf-a580945132b5 | 20376000.00 | dim_defect, fact_production, fact_sales |
+| DAY3 | DAY3-57f25b40dd204c34810cee091ba3f9f7 | 02926972-3edf-44fa-af1b-bf04bee767ff | 22059000.00 | fact_production, fact_sales |
+| DAY3 replay | DAY3-c0bfc95666d54a42b3a7ea0533f569d8 | baa436fc-eb52-4907-aa48-aeb2223a0484 | 22059000.00 | None |
 
-Redshift Serverless ListNamespaces returned an explicit Organizations service control policy deny. IAM simulation also explicitly denied namespace and workgroup creation, provisioned cluster creation, Redshift Data API ExecuteStatement and QuickSight CreateDashboard. QuickSight DescribeAccountSubscription was denied. Subscription and user status could not be confirmed. No policy, account plan or subscription was changed. An authorized administrator must enable the services or provide an eligible account before full-mode deployment. The intended private workgroup uses database autopulse. The QuickSight JSON was validated against the SDK schema, with live source connection and publication outstanding.
+## Athena evidence
 
-The test queries each scanned less than the [Athena minimum billing size](https://aws.amazon.com/athena/pricing/). At an illustrative USD 5 per TB, five 10 MB minimum charges are about USD 0.00025 for the scans alone. Actual regional billing, credits, storage, requests, workflow, logs and monitoring charges have not been measured. Persistent resources remain in place. See [cost and cleanup](../docs/deployment.md).
+- DAY1-729c4006deb94081a31d5652622083a8 ? Gold counts query 66f6765c-e1e4-4886-b996-cd1621bf815c, KPI query fe3484dc-0f65-400b-8677-dfafb16e0ad0
+- DAY2-d22b72b967124d579adde4f50a9cb14d ? Gold counts query 4ff77106-3dc7-49be-a462-a9dc7a8d03dd, KPI query 3b20fbf6-fde0-4628-a783-ae847dbaec13
+- DAY3-57f25b40dd204c34810cee091ba3f9f7 ? Gold counts query 255b7379-ff9b-421d-b1d0-f405f8b7d19b, KPI query 887ba89c-d3f2-42b8-8310-1ea0526917da
+- DAY3-c0bfc95666d54a42b3a7ea0533f569d8 ? Gold counts query 942adca5-cd76-48a9-a235-e5027f71bd04, KPI query c811fc7c-669f-456b-a356-34b87635778b
+
+## Demonstration and operations
+
+1. Open the private dashboard and show Manufacturing, Sales, Quality and Batch audit.
+2. Show the Day 3 values and inspection coverage.
+3. Run python -m scripts.run_pipeline DAY3 from an authorized AWS CLI environment. The Spark computation runs on EC2.
+4. Show the successful workflow and empty changed list in the audit report.
+5. Run python -m scripts.cloud_evidence to refresh the independent checks.
+
+For a fresh deployment use the pinned source contracts, scripts/runner-bootstrap.sh, scripts/deploy_runner.py and Terraform. For the existing deployment, do not rerun Day 1 against completed current-state tables. The initial full sequence ran in the isolated autopulse360_demo_silver_ec2 catalog. A fresh rehearsal requires separately reviewed isolation.
+
+Schedules remain disabled. Stop the instance after the demo to avoid ongoing compute costs, only after active workflows finish. The dashboard is unavailable while stopped. Storage charges remain. Do not destroy infrastructure or delete source data without explicit authorization.

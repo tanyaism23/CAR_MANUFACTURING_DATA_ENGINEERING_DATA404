@@ -1,3 +1,5 @@
+> Current deployed architecture and verified results are documented in [the EC2 deployment report](../reports/deployment.md). Earlier Redshift and QuickSight material below describes the original implementation. The running instance is t3.small.
+
 # Deployment and recovery
 
 ## Prerequisites

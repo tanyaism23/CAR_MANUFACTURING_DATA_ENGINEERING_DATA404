@@ -1,67 +1,27 @@
-# AutoPulse360
+# AutoPulse360 ? Team Data404
 
-**ABC Motors · Team Data404**  
-A batch data engineering project for manufacturing and dealer sales. It answers how many vehicles were completed and sold, how much revenue remained after corrections, and how much inspection evidence is actually available.
+The revised EC2 lakehouse is deployed and verified. Python and PySpark execute on AWS. Athena reads seven Gold Iceberg tables and Streamlit displays approved results.
 
-[Offline scorecard](reports/AutoPulse360.html) · [AWS verification](reports/deployment.md) · [Demo and judge questions](docs/demo.md) · [Deployment and cleanup](docs/deployment.md) · [Traceability](docs/requirements_traceability.md)
+Open the live dashboard at http://localhost:8501 while the authenticated SSM tunnel is active. Reconnect using scripts/dashboard.ps1. This private URL works on the computer running the tunnel. It is not publicly accessible.
 
-## Release status
+The verified final totals are 19 completed orders, 15 active invoice lines and INR 22,059,000 revenue. Day 3 replay changed no Gold tables. Nineteen automated tests passed.
 
-The 11 supplied CSVs are preserved in S3. Local PySpark executed the Iceberg writer with the AWS Glue Data Catalog. AWS Step Functions, Lambda and Athena engine v3 verified the three batches and replay. The five dimensions and two facts passed local PySpark and SQL tests. AWS denied managed Glue job creation. Redshift and QuickSight are blocked by policy. No live Gold warehouse or dashboard is claimed.
+Read [deployment evidence and demonstration steps](reports/deployment.md), [current architecture](architecture/lakehouse.md), and [original data rules](docs/design.md). Raw data remains in data/day1 through day3. Detailed private AWS responses are in reports/live and excluded from Git and ZIP.
 
-![Approved AutoPulse360 architecture](architecture/pro_arc.jpeg)
+## Components
 
-## What changed
+- ingestion provides immutable Boto3 uploads.
+- etl/lakehouse.py runs both Spark transformations on EC2.
+- orchestration/ec2.asl.json waits for SSM completion, then verifies Athena and commits.
+- warehouse/athena.sql contains the tested KPI query.
+- analytics/streamlit_app.py reads actual Gold data through Athena.
+- infrastructure contains the deployed Terraform configuration and private local state.
+- scripts/cloud_evidence.py independently checks AWS results.
 
-| Processing batch | Input rows | Completed orders | Active sales lines | Net INR |
-|---|---:|---:|---:|---:|
-| Day 1 baseline | 137 | 18 | 13 | 18,478,500 |
-| Day 2 corrections | 7 | 20 | 14 | 20,376,000 |
-| Day 3 corrections | 7 | 19 | 15 | 22,059,000 |
-| Day 3 replay | 7 repeated | 19 | 15 | 22,059,000 |
+## Commands
 
-Day 3 has 15 active invoice lines. The source note says 14 but its events are two inserts, one update and one cancellation. No source records were altered. Missing quality data stays unknown. Only 4 of 19 completed vehicles have inspections, and 17 have complete cycle timestamps.
+Run python -m scripts.run_pipeline DAY3 for an approved replay. Run python -m scripts.cloud_evidence to verify AWS. Run python -m pytest -q for regression tests with Java 17 and PySpark 3.5.6 installed.
 
-## Demo on this workstation
+The original Redshift, managed Glue and QuickSight implementations remain as archived alternatives. They are not part of the active EC2 architecture. The prior offline report is retained for reference.
 
-Run from the repository root using PowerShell. The included source and reports require no account credentials for offline use. Open reports/AutoPulse360.html in a browser to switch between days.
-
-```powershell
-$env:PYTHONPATH = (Resolve-Path .build/site).Path
-$env:SPARK_HOME = (Resolve-Path .build/site/pyspark).Path
-$env:SPARK_LOCAL_IP = '127.0.0.1'
-python -m pytest -q
-python -m scripts.demo --as-of 2026-12-17
-python -m scripts.scorecard
-```
-
-For a fresh clone or ZIP extraction install Java 17 and Python 3.12, create an environment and run `python -m pip install -r requirements.txt`. Omit the first two workstation-specific environment lines. The [deployment guide](docs/deployment.md) covers AWS CLI v2, Terraform, package creation, authorization, cost estimates, initial upload, managed and integration modes, dashboard access and cleanup.
-
-To repeat the already deployed AWS checks in the original workspace with its private state and authorized profile, use the commands below. These incur AWS usage. The replay validates Silver without rerunning Spark or duplicating changes.
-
-```powershell
-python -m scripts.run_pipeline DAY3
-python -m scripts.verify_deployment
-```
-
-## Repository guide
-
-| Folder | Contents |
-|---|---|
-| architecture, config, data | Original diagram, pinned release contracts, raw files and both batch notes |
-| ingestion | Boto3 conditional uploads and read-back verification |
-| etl | Typed business rules, event reducer, Spark Iceberg MERGE, star joins and Redshift publishing |
-| warehouse | DDL, conformed transformations and KPI SQL |
-| infrastructure, orchestration | Terraform, ASL definition and Lambda checkpoint controller |
-| analytics | Three-sheet QuickSight generator, custom SQL and offline scorecard template |
-| scripts | Packaging, demo, workflow generation, Catalog test, execution and evidence collection |
-| tests, .github | Local regression suite and credential-free CI configuration |
-| reports, docs | Profile, reconciliation, design, mapping, runbook, limitations and demonstration material |
-
-## Design choices
-
-S3 keeps replayable bytes. Iceberg supports updates and deletes while preserving snapshots. Athena independently verifies current Silver data. Redshift is the intended transactional analytical warehouse, with SPICE publication after validation. Only the local regression harness uses DuckDB. The single source of star joins is warehouse/star.sql. It implements deterministic keys, unknown members and a role-playing date dimension.
-
-The [design and dictionary](docs/design.md) describes validation, operations, dates, currency, lineage, rejected rows, schema changes and all KPI denominators. Net sales subtract discounts from gross. Work hours and elapsed cycle time are separate. Quality rates use inspected vehicles only. Lead time counts each eligible sold VIN once and unsold aging is a proxy. Financial reconciliation groups gross, discount and net by invoice date and currency. Keep the disabled schedule off until recurring use is approved.
-
-No secrets, Terraform state, dependency caches or live identity reports belong in Git. This repository has local commits only.
+The small EC2 runner supports this supplied sample. Gold publication uses per-table replacements and a dashboard checkpoint gate. Direct Athena readers should query only after a successful execution. See the deployment report for access, cost, cleanup and remaining limitations.

@@ -1,3 +1,5 @@
+> Current deployed architecture and verified results are documented in [the EC2 deployment report](../reports/deployment.md). Earlier Redshift and QuickSight material below describes the original implementation. The running instance is t3.small.
+
 # Five-minute demonstration
 
 1. Open reports/AutoPulse360.html locally. Show Day 1, the two unfinished orders and unavailable first-pass result. The offline scorecard uses the supplied data and local SQL.
