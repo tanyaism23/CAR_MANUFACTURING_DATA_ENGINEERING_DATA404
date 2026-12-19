@@ -1,0 +1,18 @@
+[Unit]
+Description=AutoPulse360 dashboard
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ec2-user
+WorkingDirectory=/opt/autopulse360/app
+EnvironmentFile=/opt/autopulse360/runtime.env
+Environment=PYTHONPATH=/opt/autopulse360/app
+ExecStart=/opt/autopulse360/venv/bin/streamlit run analytics/streamlit_app.py --server.address=127.0.0.1 --server.port=8501 --server.headless=true --browser.gatherUsageStats=false
+Restart=on-failure
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target
