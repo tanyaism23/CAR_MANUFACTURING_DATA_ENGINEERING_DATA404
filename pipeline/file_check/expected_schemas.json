@@ -1,0 +1,53 @@
+{
+  "vehicle_master": {
+    "table": "vehicle_master",
+    "variants": {
+      "default": ["vin", "model_code", "variant", "engine_type", "fuel_type", "model_year"]
+    }
+  },
+  "production_orders_cdc": {
+    "table": "production_orders_cdc",
+    "variants": {
+      "base": ["production_order_id", "vin", "plant_code", "planned_start", "planned_completion", "actual_start", "actual_completion", "status", "units_produced", "standard_hours", "actual_hours"],
+      "delta": ["batch_id", "change_timestamp", "operation", "production_order_id", "vin", "plant_code", "completion_date", "units_produced", "actual_hours", "rework_hours", "defect_count", "primary_defect_code", "first_pass_flag"]
+    }
+  },
+  "quality_inspections": {
+    "table": "quality_inspections",
+    "contract_status": "provisional",
+    "variants": {
+      "default": ["inspection_id", "production_order_id", "vin", "inspection_timestamp", "defect_code", "defect_count", "first_pass_flag", "rework_hours"]
+    }
+  },
+  "dealer_sales": {
+    "table": "dealer_sales",
+    "variants": {
+      "base": ["invoice_id", "invoice_line_no", "vin", "dealer_code", "invoice_date", "quantity", "gross_sales_amount", "discount_amount", "net_sales_amount", "currency"],
+      "delta": ["batch_id", "change_timestamp", "operation", "invoice_id", "invoice_line_no", "vin", "dealer_code", "invoice_date", "units_sold", "gross_amount", "discount_amount", "net_sales_amount", "currency"]
+    }
+  },
+  "model_catalog": {
+    "table": "model_catalog",
+    "variants": {
+      "default": ["model_code", "model_name", "body_type", "engine_type", "fuel_type"]
+    }
+  },
+  "plant_master": {
+    "table": "plant_master",
+    "variants": {
+      "default": ["plant_code", "plant_name", "city", "state", "country", "daily_capacity_units"]
+    }
+  },
+  "dealer_master": {
+    "table": "dealer_master",
+    "variants": {
+      "default": ["dealer_code", "dealer_name", "region", "city", "state"]
+    }
+  },
+  "calendar": {
+    "table": "calendar",
+    "variants": {
+      "default": ["date_key", "full_date", "day", "month", "quarter", "year", "week", "day_name"]
+    }
+  }
+}

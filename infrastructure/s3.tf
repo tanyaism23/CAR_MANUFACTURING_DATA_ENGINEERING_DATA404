@@ -32,6 +32,15 @@ resource "aws_s3_bucket_lifecycle_configuration" "scratch" {
       noncurrent_version_expiration { noncurrent_days = 7 }
     }
   }
+  rule {
+    id     = "bronze-transition"
+    status = "Enabled"
+    filter { prefix = "bronze/" }
+    transition {
+      days          = 30
+      storage_class = "STANDARD_IA"
+    }
+  }
 }
 resource "aws_s3_bucket_policy" "lake" {
   bucket     = aws_s3_bucket.lake.id

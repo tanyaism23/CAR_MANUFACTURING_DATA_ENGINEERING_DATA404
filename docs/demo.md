@@ -1,42 +1,59 @@
-> Current deployed architecture and verified results are documented in [the EC2 deployment report](../reports/deployment.md). Earlier Redshift and QuickSight material below describes the original implementation. The running instance is t3.small.
+# Five-minute AutoPulse360 demonstration
 
-# Five-minute demonstration
+## Before the judges arrive
 
-1. Open reports/AutoPulse360.html locally. Show Day 1, the two unfinished orders and unavailable first-pass result. The offline scorecard uses the supplied data and local SQL.
-2. Select Day 2. Explain the two newly completed VINs, corrected PO00006, corrected discount on INV00005 and cancelled INV00008. Select Day 3 and reconcile the extra two invoices minus one cancellation.
-3. Select Replay. Seven inputs were recognized and zero additional changes applied. In reports/reconciliation.json compare gross, discount and net by invoice date and currency in minor units.
-4. In the AWS console use the configured region. Show the private Bronze manifest, a Catalog Iceberg table, and the successful Step Functions execution. Open the Athena workgroup and inspect the query ID in the [verification report](../reports/deployment.md). In the selected Silver database, run the following if live queries are authorized.
+1. From the repository root, start the private dashboard tunnel:
 
-```sql
-SELECT status, is_deleted, COUNT(*) AS orders, COUNT(first_pass_flag) AS inspected
-FROM production GROUP BY status, is_deleted;
+   ```powershell
+   .\scripts\start-dashboard.ps1
+   ```
 
-SELECT currency, COUNT(*) AS active_lines, SUM(gross_amount) AS gross,
-       SUM(discount_amount) AS discounts, SUM(net_sales_amount) AS net
-FROM sales WHERE NOT is_deleted GROUP BY currency;
+   Sign in to the approved AWS SSO profile first if needed. The script checks the existing tunnel, starts SSM port forwarding when necessary, waits for Streamlit health, and opens the browser. Keep its PowerShell process open. The dashboard executes on EC2 and reads Gold tables through Athena.
+
+2. Open AWS Console in `ap-southeast-2`. Use the links and query IDs in [the verified deployment report](../reports/deployment.md).
+
+## Live five-minute sequence
+
+| Time | Show | Narration |
+|---|---|---|
+| 0:00–0:40 | Dashboard and architecture | “AutoPulse360 takes CSV batch releases to S3, processes them with PySpark on EC2 into Iceberg v2 Silver and Gold, then serves Athena results in Streamlit. Access is private through SSM.” |
+| 0:40–1:40 | Manufacturing / quality | Show 19 completed vehicles, 17 timed production orders, 17.13 manufacturing hours per unit, 62.06 average elapsed cycle hours, 4 of 19 inspected, 25% first-pass yield and 125 defects per 100 inspected. Explain that the small inspection feed is why coverage is 21.1%. |
+| 1:40–2:30 | Sales | Show 15 active invoice lines, ₹22,750,000 gross, ₹691,000 discount and ₹22,059,000 net. Explain that an update changes a row, while cancellation removes it from active Gold. |
+| 2:30–3:30 | Glue and S3 | In Glue Data Catalog, show `autopulse360_demo_silver_ec2` with seven Silver tables and `autopulse360_demo_gold` with exactly five dimensions and two facts. Open one table and point to its S3 Iceberg location and format version 2. |
+| 3:30–4:30 | Step Functions and CloudWatch | Open the successful DAY3 replay execution. Show SSM command completion, Athena checks, reconciliation PASS, and checkpoint commit. Show the ETL stdout log stream in CloudWatch. |
+| 4:30–5:00 | Idempotency and controls | Compare DAY3 and DAY3 replay in the report: final totals are unchanged and replay changed zero Gold tables. Confirm EventBridge is disabled and no inbound EC2 rules expose the dashboard. |
+
+## Useful commands
+
+```powershell
+# Start the team dashboard (opens a browser after its health endpoint is ready)
+.\scripts\start-dashboard.ps1
+
+# Check local SSM tunnel and app health without opening another browser
+.\scripts\start-dashboard.ps1 -NoBrowser
+
+# Inspect private evidence saved by the last verified AWS run
+Get-Content .\reports\deployment.md
+
+# Run unit and regression checks locally (these do not process cloud data)
+python -m pytest -q
 ```
 
-5. Show the diagram, warehouse/star.sql and the three-sheet QuickSight definition. State the account restriction before presenting. Do not describe the local report as a live QuickSight dashboard. To repeat the AWS verification use the commands in the [deployment guide](deployment.md).
+The cloud processing command is `python -m scripts.run_pipeline DAY3`; it starts the existing Step Functions workflow and runs Spark on EC2. Do not replay DAY1 after the committed checkpoint. Replaying DAY3 is safe and is the demonstrated no-op case.
 
-## Twenty judge questions
+## AWS console links
 
-1. **Why three layers?** Bronze preserves evidence, Silver holds validated current records and Gold serves the business grain.
-2. **Why Iceberg?** It supports keyed changes and snapshot history over S3 with catalog integration.
-3. **Why two fact keys?** One order may involve multiple VINs. Invoice lines identify separate financial events.
-4. **Why retain incomplete orders?** A later completion needs the original start and standard hours.
-5. **Why 15 sales?** Fourteen plus two new lines minus a cancellation. An update adds no line.
-6. **How are retries safe?** Conditional uploads, version comparison, deterministic keys and checkpoints.
-7. **How are late events handled?** An older change cannot replace a newer version. Equal-version conflicts fail.
-8. **What happens on deletion?** Bronze stays unchanged, Silver marks deletion and Gold removes the active fact.
-9. **Why unknown dimensions?** A missing reference should not discard a valid financial event. Later joins restore the key.
-10. **Why five dimensions?** Vehicle, date, plant, dealer and defect answer the required slices without splitting model or calendar roles.
-11. **Why use three dates?** Start, completion and invoice dates represent different business milestones.
-12. **Why is quality coverage low?** Only four surviving orders have inspection values. No Day 1 inspection feed was supplied.
-13. **Is NONE the same as UNKNOWN?** NONE confirms zero defects. UNKNOWN means no evidence.
-14. **Can defects exceed 100 per 100 vehicles?** Yes. Five defects across four inspected vehicles yield 125 per 100.
-15. **Why does cycle time exceed work hours?** Elapsed time includes waiting and off-shift periods.
-16. **How is revenue protected?** Decimal arithmetic, signed amounts, invoice-date controls and transaction assertions.
-17. **Why is aging a proxy?** Completion and invoice dates cannot reveal physical moves or stock transfers.
-18. **When does reporting refresh?** Only after verification and checkpoint publication, with configured dataset IDs.
-19. **How are costs controlled?** Disabled schedules, small workers, limited scan size, short retention and private serverless capacity in full mode.
-20. **What actually ran?** Local PySpark processed S3 Iceberg data. AWS Catalog, Lambda, Step Functions and Athena verified the batches. The local star was tested. Managed Glue, Redshift and QuickSight remain unverified.
+Use the [AWS Console in Sydney](https://ap-southeast-2.console.aws.amazon.com/console/home?region=ap-southeast-2), then open the specific service links in the deployment report. A dashboard URL on the public internet is intentionally not provided. `http://localhost:8501` works only on the computer with an authenticated live SSM tunnel.
+
+## Likely judge questions
+
+1. **Why Iceberg?** It provides table metadata and snapshots over S3, enabling controlled keyed updates and deletes while Athena reads the catalogued tables.
+2. **Why EC2 for Spark?** The account did not allow the managed Glue job path. A small SSM-managed runner executes the same PySpark application with its instance role, avoiding local Spark for production runs.
+3. **What makes replay safe?** Source objects are pinned, versions are ordered deterministically, and an applied batch checkpoint makes DAY3 replay a no-op in Gold.
+4. **Why are there two facts?** Production has one row per completed order and VIN; sales has one row per active invoice line. The grains and date roles differ.
+5. **How do you reconcile sales?** Athena independently groups active lines by invoice date and currency and checks gross less discounts equals net.
+6. **Why 125 defects per 100 vehicles?** The denominator is four inspected orders and the accepted sample contains five defects; this is a rate, not a percentage capped at 100.
+7. **Why is inspection coverage only 21.1%?** The sample only includes inspection values for four of nineteen completed orders. The pipeline does not invent missing quality values.
+8. **What happens to a cancellation?** It remains in Silver with its CDC delete state, while active Gold facts exclude it.
+9. **Is the dashboard public?** No. Streamlit binds on the runner and is reached by authenticated SSM port forwarding. No inbound HTTP rule or public URL exists.
+10. **What is not demonstrated?** The dashboard is live but private; the dataset is a small hackathon fixture; cross-table Iceberg writes are not a single transaction; automated schedules are intentionally disabled.
