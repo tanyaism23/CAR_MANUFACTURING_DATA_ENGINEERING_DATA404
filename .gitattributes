@@ -1,0 +1,6 @@
+*.csv -text
+/data/** -text
+*.jpeg binary
+*.py text eol=lf
+*.sql text eol=lf
+*.tf text eol=lf

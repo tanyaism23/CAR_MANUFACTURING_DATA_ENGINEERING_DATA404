@@ -1,0 +1,4 @@
+boto3>=1.40,<2
+duckdb>=1.4,<3
+pytest>=8,<10
+pyspark==3.5.6

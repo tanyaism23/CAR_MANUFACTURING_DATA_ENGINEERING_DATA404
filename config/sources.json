@@ -1,0 +1,193 @@
+{
+  "calendar.csv": {
+    "table": "calendar",
+    "batch": "DAY1",
+    "headers": [
+      "date_key",
+      "full_date",
+      "day",
+      "month",
+      "quarter",
+      "year",
+      "week",
+      "day_name"
+    ],
+    "rows": 75,
+    "sha256": "96a23463e4602cf3a3f9ff00fc6765282e539ed73d36a61e474a4f7573379710"
+  },
+  "dealer_master.csv": {
+    "table": "dealer",
+    "batch": "DAY1",
+    "headers": [
+      "dealer_code",
+      "dealer_name",
+      "region",
+      "city",
+      "state"
+    ],
+    "rows": 3,
+    "sha256": "66fa6d9486112ab8162914353d4582e6f74f22fcd3eb37d94fb2c90ebb5bff83"
+  },
+  "dealer_sales.csv": {
+    "table": "sales",
+    "batch": "DAY1",
+    "headers": [
+      "invoice_id",
+      "invoice_line_no",
+      "vin",
+      "dealer_code",
+      "invoice_date",
+      "quantity",
+      "gross_sales_amount",
+      "discount_amount",
+      "net_sales_amount",
+      "currency"
+    ],
+    "rows": 13,
+    "sha256": "0e00810643e73c016f349a6834facd33394bbe831ffdad461d931139a8d0cf61"
+  },
+  "model_catalog.csv": {
+    "table": "model",
+    "batch": "DAY1",
+    "headers": [
+      "model_code",
+      "model_name",
+      "body_type",
+      "engine_type",
+      "fuel_type"
+    ],
+    "rows": 4,
+    "sha256": "2b0c61ceefcac5b95d1bf46ca293715f02a9140ec9f74b080a62c126b192a4db"
+  },
+  "plant_master.csv": {
+    "table": "plant",
+    "batch": "DAY1",
+    "headers": [
+      "plant_code",
+      "plant_name",
+      "city",
+      "state",
+      "country",
+      "daily_capacity_units"
+    ],
+    "rows": 2,
+    "sha256": "037ae979f4a5871a4b6896ab99012b5f8b38bc9ae88964e89910ecf79639845d"
+  },
+  "production_orders_cdc.csv": {
+    "table": "production",
+    "batch": "DAY1",
+    "headers": [
+      "production_order_id",
+      "vin",
+      "plant_code",
+      "planned_start",
+      "planned_completion",
+      "actual_start",
+      "actual_completion",
+      "status",
+      "units_produced",
+      "standard_hours",
+      "actual_hours"
+    ],
+    "rows": 20,
+    "sha256": "c6f2d2d413e04fa4e88712dc84e73c47e560ea4ad4d60d4fd8b9664440c89ff1"
+  },
+  "vehicle_master.csv": {
+    "table": "vehicle",
+    "batch": "DAY1",
+    "headers": [
+      "vin",
+      "model_code",
+      "variant",
+      "engine_type",
+      "fuel_type",
+      "model_year"
+    ],
+    "rows": 20,
+    "sha256": "25918129060282b1e50de4db98e0d505c3295c4aff2278f3700f96e6f54d8d70"
+  },
+  "fact_production_day2_incremental.csv": {
+    "table": "production",
+    "batch": "DAY2",
+    "headers": [
+      "batch_id",
+      "change_timestamp",
+      "operation",
+      "production_order_id",
+      "vin",
+      "plant_code",
+      "completion_date",
+      "units_produced",
+      "actual_hours",
+      "rework_hours",
+      "defect_count",
+      "primary_defect_code",
+      "first_pass_flag"
+    ],
+    "rows": 3,
+    "sha256": "335dd1786c271b45d0f6a0e766f5db762207c5ebff6696e511cde219d80ca3e7"
+  },
+  "fact_sales_day2_incremental.csv": {
+    "table": "sales",
+    "batch": "DAY2",
+    "headers": [
+      "batch_id",
+      "change_timestamp",
+      "operation",
+      "invoice_id",
+      "invoice_line_no",
+      "vin",
+      "dealer_code",
+      "invoice_date",
+      "units_sold",
+      "gross_amount",
+      "discount_amount",
+      "net_sales_amount",
+      "currency"
+    ],
+    "rows": 4,
+    "sha256": "bdc5c4f143ac5b668456c46a3dc7ea951427453875d5412fc28ec2d7cb6ed136"
+  },
+  "fact_production_day3_incremental.csv": {
+    "table": "production",
+    "batch": "DAY3",
+    "headers": [
+      "batch_id",
+      "change_timestamp",
+      "operation",
+      "production_order_id",
+      "vin",
+      "plant_code",
+      "completion_date",
+      "units_produced",
+      "actual_hours",
+      "rework_hours",
+      "defect_count",
+      "primary_defect_code",
+      "first_pass_flag"
+    ],
+    "rows": 3,
+    "sha256": "9a103bbe7be34fdf4cbf59ed6baf8a3bcfd09d9a3750c3b1e0f35dd1e009496b"
+  },
+  "fact_sales_day3_incremental.csv": {
+    "table": "sales",
+    "batch": "DAY3",
+    "headers": [
+      "batch_id",
+      "change_timestamp",
+      "operation",
+      "invoice_id",
+      "invoice_line_no",
+      "vin",
+      "dealer_code",
+      "invoice_date",
+      "units_sold",
+      "gross_amount",
+      "discount_amount",
+      "net_sales_amount",
+      "currency"
+    ],
+    "rows": 4,
+    "sha256": "e1181c20be595bd338f286b8c2fa67205232adfbe0de36213797d05f6fb140b6"
+  }
+}
