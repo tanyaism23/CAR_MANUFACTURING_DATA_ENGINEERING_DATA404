@@ -1,0 +1,3 @@
+﻿Gold contribution marker
+
+This file marks the Gold-layer contribution branch for review.
