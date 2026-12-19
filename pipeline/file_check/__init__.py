@@ -1,0 +1,1 @@
+"""Bronze landing-file validation."""
