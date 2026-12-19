@@ -1,0 +1,662 @@
+[
+  {
+    "batch": "DAY1",
+    "source": 137,
+    "applied": 137,
+    "accepted": 137,
+    "rejected": 0,
+    "duplicates": 0,
+    "operations": {
+      "calendar": {
+        "INSERT": 75
+      },
+      "model": {
+        "INSERT": 4
+      },
+      "vehicle": {
+        "INSERT": 20
+      },
+      "plant": {
+        "INSERT": 2
+      },
+      "dealer": {
+        "INSERT": 3
+      },
+      "production": {
+        "INSERT": 20
+      },
+      "sales": {
+        "INSERT": 13
+      }
+    },
+    "unknown_references": {},
+    "processed_at": "2026-12-19 07:31:12.040686",
+    "actual": {
+      "production": 18,
+      "sales": 13,
+      "revenue": "18478500.00",
+      "by_date_currency_cents": {
+        "2026-10-09/INR": [
+          1,
+          135000000,
+          4050000,
+          130950000
+        ],
+        "2026-10-11/INR": [
+          1,
+          160000000,
+          6400000,
+          153600000
+        ],
+        "2026-10-14/INR": [
+          2,
+          345000000,
+          6900000,
+          338100000
+        ],
+        "2026-10-15/INR": [
+          2,
+          295000000,
+          8850000,
+          286150000
+        ],
+        "2026-10-17/INR": [
+          2,
+          245000000,
+          9800000,
+          235200000
+        ],
+        "2026-10-20/INR": [
+          2,
+          245000000,
+          4900000,
+          240100000
+        ],
+        "2026-10-21/INR": [
+          2,
+          295000000,
+          8850000,
+          286150000
+        ],
+        "2026-10-23/INR": [
+          1,
+          185000000,
+          7400000,
+          177600000
+        ]
+      },
+      "silver_counts": {
+        "calendar": 75,
+        "model": 4,
+        "vehicle": 20,
+        "plant": 2,
+        "dealer": 3,
+        "production": 20,
+        "sales": 13
+      },
+      "deleted": {
+        "calendar": 0,
+        "model": 0,
+        "vehicle": 0,
+        "plant": 0,
+        "dealer": 0,
+        "production": 0,
+        "sales": 0
+      }
+    },
+    "expected": [
+      18,
+      13,
+      18478500
+    ],
+    "expected_operations": [
+      [
+        20,
+        0,
+        0
+      ],
+      [
+        13,
+        0,
+        0
+      ]
+    ],
+    "discrepancies": [],
+    "status": "PASS",
+    "mode": "local",
+    "replay": false,
+    "counts": {
+      "dim_date": 76,
+      "dim_vehicle": 21,
+      "dim_plant": 3,
+      "dim_dealer": 4,
+      "dim_defect": 2,
+      "fact_production": 18,
+      "fact_sales": 13
+    },
+    "as_of": "2026-12-17",
+    "kpi": {
+      "volume": 18,
+      "manufacturing_hours": 16.6,
+      "cycle_hours": 63.0,
+      "timed_orders": 18,
+      "inspected": 0,
+      "coverage_pct": 0.0,
+      "inspected_fpy_pct": null,
+      "inspected_defects_per_100": null,
+      "inspected_rework_hours": null,
+      "lead_days": 7.384615384615385,
+      "aging_proxy_days": 59.6,
+      "unsold_proxy": 5,
+      "currency": "INR",
+      "units_sold": 13,
+      "gross": "19050000.00",
+      "discount": "571500.00",
+      "revenue": "18478500.00",
+      "asp": 1421423.076923077,
+      "discount_pct": 3.0
+    },
+    "duration_seconds": 0.219
+  },
+  {
+    "batch": "DAY2",
+    "source": 7,
+    "applied": 7,
+    "accepted": 7,
+    "rejected": 0,
+    "duplicates": 0,
+    "operations": {
+      "production": {
+        "UPDATE": 1,
+        "INSERT": 2
+      },
+      "sales": {
+        "INSERT": 2,
+        "UPDATE": 1,
+        "DELETE": 1
+      }
+    },
+    "unknown_references": {},
+    "processed_at": "2026-12-19 07:31:12.253590",
+    "actual": {
+      "production": 20,
+      "sales": 14,
+      "revenue": "20376000.00",
+      "by_date_currency_cents": {
+        "2026-10-09/INR": [
+          1,
+          135000000,
+          4050000,
+          130950000
+        ],
+        "2026-10-11/INR": [
+          1,
+          160000000,
+          6400000,
+          153600000
+        ],
+        "2026-10-14/INR": [
+          2,
+          345000000,
+          6900000,
+          338100000
+        ],
+        "2026-10-15/INR": [
+          2,
+          295000000,
+          8850000,
+          286150000
+        ],
+        "2026-10-17/INR": [
+          1,
+          135000000,
+          5900000,
+          129100000
+        ],
+        "2026-10-20/INR": [
+          2,
+          245000000,
+          4900000,
+          240100000
+        ],
+        "2026-10-21/INR": [
+          2,
+          295000000,
+          8850000,
+          286150000
+        ],
+        "2026-10-23/INR": [
+          1,
+          185000000,
+          7400000,
+          177600000
+        ],
+        "2026-11-01/INR": [
+          1,
+          140000000,
+          4200000,
+          135800000
+        ],
+        "2026-11-02/INR": [
+          1,
+          165000000,
+          4950000,
+          160050000
+        ]
+      },
+      "silver_counts": {
+        "calendar": 75,
+        "model": 4,
+        "vehicle": 20,
+        "plant": 2,
+        "dealer": 3,
+        "production": 20,
+        "sales": 15
+      },
+      "deleted": {
+        "calendar": 0,
+        "model": 0,
+        "vehicle": 0,
+        "plant": 0,
+        "dealer": 0,
+        "production": 0,
+        "sales": 1
+      }
+    },
+    "expected": [
+      20,
+      14,
+      20376000
+    ],
+    "expected_operations": [
+      [
+        2,
+        1,
+        0
+      ],
+      [
+        2,
+        1,
+        1
+      ]
+    ],
+    "discrepancies": [],
+    "status": "PASS",
+    "mode": "local",
+    "replay": false,
+    "counts": {
+      "dim_date": 76,
+      "dim_vehicle": 21,
+      "dim_plant": 3,
+      "dim_dealer": 4,
+      "dim_defect": 3,
+      "fact_production": 20,
+      "fact_sales": 14
+    },
+    "as_of": "2026-12-17",
+    "kpi": {
+      "volume": 20,
+      "manufacturing_hours": 16.91,
+      "cycle_hours": 63.0,
+      "timed_orders": 18,
+      "inspected": 3,
+      "coverage_pct": 15.0,
+      "inspected_fpy_pct": 33.333333333333336,
+      "inspected_defects_per_100": 66.66666666666667,
+      "inspected_rework_hours": 1.0,
+      "lead_days": 8.571428571428571,
+      "aging_proxy_days": 59.166666666666664,
+      "unsold_proxy": 6,
+      "currency": "INR",
+      "units_sold": 14,
+      "gross": "21000000.00",
+      "discount": "624000.00",
+      "revenue": "20376000.00",
+      "asp": 1455428.5714285714,
+      "discount_pct": 2.9714285714285715
+    },
+    "duration_seconds": 0.172
+  },
+  {
+    "batch": "DAY3",
+    "source": 7,
+    "applied": 7,
+    "accepted": 7,
+    "rejected": 0,
+    "duplicates": 0,
+    "operations": {
+      "production": {
+        "DELETE": 1,
+        "UPDATE": 2
+      },
+      "sales": {
+        "INSERT": 2,
+        "UPDATE": 1,
+        "DELETE": 1
+      }
+    },
+    "unknown_references": {},
+    "processed_at": "2026-12-19 07:31:12.423224",
+    "actual": {
+      "production": 19,
+      "sales": 15,
+      "revenue": "22059000.00",
+      "by_date_currency_cents": {
+        "2026-10-09/INR": [
+          1,
+          135000000,
+          4050000,
+          130950000
+        ],
+        "2026-10-11/INR": [
+          1,
+          160000000,
+          6400000,
+          153600000
+        ],
+        "2026-10-14/INR": [
+          2,
+          345000000,
+          6900000,
+          338100000
+        ],
+        "2026-10-15/INR": [
+          2,
+          295000000,
+          8850000,
+          286150000
+        ],
+        "2026-10-17/INR": [
+          1,
+          135000000,
+          5900000,
+          129100000
+        ],
+        "2026-10-20/INR": [
+          2,
+          245000000,
+          4900000,
+          240100000
+        ],
+        "2026-10-21/INR": [
+          1,
+          135000000,
+          4050000,
+          130950000
+        ],
+        "2026-10-23/INR": [
+          1,
+          185000000,
+          7400000,
+          177600000
+        ],
+        "2026-11-01/INR": [
+          1,
+          140000000,
+          5200000,
+          134800000
+        ],
+        "2026-11-02/INR": [
+          1,
+          165000000,
+          4950000,
+          160050000
+        ],
+        "2026-11-04/INR": [
+          1,
+          190000000,
+          7600000,
+          182400000
+        ],
+        "2026-11-05/INR": [
+          1,
+          145000000,
+          2900000,
+          142100000
+        ]
+      },
+      "silver_counts": {
+        "calendar": 75,
+        "model": 4,
+        "vehicle": 20,
+        "plant": 2,
+        "dealer": 3,
+        "production": 20,
+        "sales": 17
+      },
+      "deleted": {
+        "calendar": 0,
+        "model": 0,
+        "vehicle": 0,
+        "plant": 0,
+        "dealer": 0,
+        "production": 1,
+        "sales": 2
+      }
+    },
+    "expected": [
+      19,
+      15,
+      22059000
+    ],
+    "expected_operations": [
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        2,
+        1,
+        1
+      ]
+    ],
+    "discrepancies": [],
+    "status": "PASS",
+    "mode": "local",
+    "replay": false,
+    "counts": {
+      "dim_date": 76,
+      "dim_vehicle": 21,
+      "dim_plant": 3,
+      "dim_dealer": 4,
+      "dim_defect": 3,
+      "fact_production": 19,
+      "fact_sales": 15
+    },
+    "as_of": "2026-12-17",
+    "kpi": {
+      "volume": 19,
+      "manufacturing_hours": 17.126315789473683,
+      "cycle_hours": 62.05882352941177,
+      "timed_orders": 17,
+      "inspected": 4,
+      "coverage_pct": 21.05263157894737,
+      "inspected_fpy_pct": 25.0,
+      "inspected_defects_per_100": 125.0,
+      "inspected_rework_hours": 1.875,
+      "lead_days": 9.666666666666666,
+      "aging_proxy_days": 61.25,
+      "unsold_proxy": 4,
+      "currency": "INR",
+      "units_sold": 15,
+      "gross": "22750000.00",
+      "discount": "691000.00",
+      "revenue": "22059000.00",
+      "asp": 1470600.0,
+      "discount_pct": 3.0373626373626372
+    },
+    "duration_seconds": 0.14
+  },
+  {
+    "batch": "DAY3",
+    "source": 7,
+    "replayed": 7,
+    "accepted": 7,
+    "rejected": 0,
+    "duplicates": 0,
+    "operations": {
+      "production": {
+        "DELETE": 1,
+        "UPDATE": 2
+      },
+      "sales": {
+        "INSERT": 2,
+        "UPDATE": 1,
+        "DELETE": 1
+      }
+    },
+    "unknown_references": {},
+    "processed_at": "2026-12-19 07:31:12.568322",
+    "actual": {
+      "production": 19,
+      "sales": 15,
+      "revenue": "22059000.00",
+      "by_date_currency_cents": {
+        "2026-10-09/INR": [
+          1,
+          135000000,
+          4050000,
+          130950000
+        ],
+        "2026-10-11/INR": [
+          1,
+          160000000,
+          6400000,
+          153600000
+        ],
+        "2026-10-14/INR": [
+          2,
+          345000000,
+          6900000,
+          338100000
+        ],
+        "2026-10-15/INR": [
+          2,
+          295000000,
+          8850000,
+          286150000
+        ],
+        "2026-10-17/INR": [
+          1,
+          135000000,
+          5900000,
+          129100000
+        ],
+        "2026-10-20/INR": [
+          2,
+          245000000,
+          4900000,
+          240100000
+        ],
+        "2026-10-21/INR": [
+          1,
+          135000000,
+          4050000,
+          130950000
+        ],
+        "2026-10-23/INR": [
+          1,
+          185000000,
+          7400000,
+          177600000
+        ],
+        "2026-11-01/INR": [
+          1,
+          140000000,
+          5200000,
+          134800000
+        ],
+        "2026-11-02/INR": [
+          1,
+          165000000,
+          4950000,
+          160050000
+        ],
+        "2026-11-04/INR": [
+          1,
+          190000000,
+          7600000,
+          182400000
+        ],
+        "2026-11-05/INR": [
+          1,
+          145000000,
+          2900000,
+          142100000
+        ]
+      },
+      "silver_counts": {
+        "calendar": 75,
+        "model": 4,
+        "vehicle": 20,
+        "plant": 2,
+        "dealer": 3,
+        "production": 20,
+        "sales": 17
+      },
+      "deleted": {
+        "calendar": 0,
+        "model": 0,
+        "vehicle": 0,
+        "plant": 0,
+        "dealer": 0,
+        "production": 1,
+        "sales": 2
+      }
+    },
+    "expected": [
+      19,
+      15,
+      22059000
+    ],
+    "expected_operations": [
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        2,
+        1,
+        1
+      ]
+    ],
+    "discrepancies": [],
+    "status": "PASS",
+    "mode": "local",
+    "replay": true,
+    "counts": {
+      "dim_date": 76,
+      "dim_vehicle": 21,
+      "dim_plant": 3,
+      "dim_dealer": 4,
+      "dim_defect": 3,
+      "fact_production": 19,
+      "fact_sales": 15
+    },
+    "as_of": "2026-12-17",
+    "kpi": {
+      "volume": 19,
+      "manufacturing_hours": 17.126315789473683,
+      "cycle_hours": 62.05882352941177,
+      "timed_orders": 17,
+      "inspected": 4,
+      "coverage_pct": 21.05263157894737,
+      "inspected_fpy_pct": 25.0,
+      "inspected_defects_per_100": 125.0,
+      "inspected_rework_hours": 1.875,
+      "lead_days": 9.666666666666666,
+      "aging_proxy_days": 61.25,
+      "unsold_proxy": 4,
+      "currency": "INR",
+      "units_sold": 15,
+      "gross": "22750000.00",
+      "discount": "691000.00",
+      "revenue": "22059000.00",
+      "asp": 1470600.0,
+      "discount_pct": 3.0373626373626372
+    },
+    "duration_seconds": 0.172
+  }
+]

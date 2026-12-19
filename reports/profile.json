@@ -1,0 +1,1621 @@
+{
+  "calendar.csv": {
+    "batch": "DAY1",
+    "table": "calendar",
+    "rows": 75,
+    "keys": [
+      "date_key"
+    ],
+    "duplicate_rows": 0,
+    "repeated_keys": 0,
+    "columns": {
+      "date_key": {
+        "type": "int",
+        "nulls": 0,
+        "distinct": 75,
+        "values": [
+          "20261001",
+          "20261002",
+          "20261003",
+          "20261004",
+          "20261005",
+          "20261006",
+          "20261007",
+          "20261008",
+          "20261009",
+          "20261010",
+          "20261011",
+          "20261012",
+          "20261013",
+          "20261014",
+          "20261015",
+          "20261016",
+          "20261017",
+          "20261018",
+          "20261019",
+          "20261020",
+          "20261021",
+          "20261022",
+          "20261023",
+          "20261024",
+          "20261025",
+          "20261026",
+          "20261027",
+          "20261028",
+          "20261029",
+          "20261030",
+          "20261031",
+          "20261101",
+          "20261102",
+          "20261103",
+          "20261104",
+          "20261105",
+          "20261106",
+          "20261107",
+          "20261108",
+          "20261109",
+          "20261110",
+          "20261111",
+          "20261112",
+          "20261113",
+          "20261114",
+          "20261115",
+          "20261116",
+          "20261117",
+          "20261118",
+          "20261119",
+          "20261120",
+          "20261121",
+          "20261122",
+          "20261123",
+          "20261124",
+          "20261125",
+          "20261126",
+          "20261127",
+          "20261128",
+          "20261129",
+          "20261130",
+          "20261201",
+          "20261202",
+          "20261203",
+          "20261204",
+          "20261205",
+          "20261206",
+          "20261207",
+          "20261208",
+          "20261209",
+          "20261210",
+          "20261211",
+          "20261212",
+          "20261213",
+          "20261214"
+        ],
+        "min": "20261001",
+        "max": "20261214",
+        "mean": "20261091.54666666666666666667",
+        "total": "1519581866"
+      },
+      "full_date": {
+        "type": "date",
+        "nulls": 0,
+        "distinct": 75,
+        "values": [
+          "2026-10-01",
+          "2026-10-02",
+          "2026-10-03",
+          "2026-10-04",
+          "2026-10-05",
+          "2026-10-06",
+          "2026-10-07",
+          "2026-10-08",
+          "2026-10-09",
+          "2026-10-10",
+          "2026-10-11",
+          "2026-10-12",
+          "2026-10-13",
+          "2026-10-14",
+          "2026-10-15",
+          "2026-10-16",
+          "2026-10-17",
+          "2026-10-18",
+          "2026-10-19",
+          "2026-10-20",
+          "2026-10-21",
+          "2026-10-22",
+          "2026-10-23",
+          "2026-10-24",
+          "2026-10-25",
+          "2026-10-26",
+          "2026-10-27",
+          "2026-10-28",
+          "2026-10-29",
+          "2026-10-30",
+          "2026-10-31",
+          "2026-11-01",
+          "2026-11-02",
+          "2026-11-03",
+          "2026-11-04",
+          "2026-11-05",
+          "2026-11-06",
+          "2026-11-07",
+          "2026-11-08",
+          "2026-11-09",
+          "2026-11-10",
+          "2026-11-11",
+          "2026-11-12",
+          "2026-11-13",
+          "2026-11-14",
+          "2026-11-15",
+          "2026-11-16",
+          "2026-11-17",
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-20",
+          "2026-11-21",
+          "2026-11-22",
+          "2026-11-23",
+          "2026-11-24",
+          "2026-11-25",
+          "2026-11-26",
+          "2026-11-27",
+          "2026-11-28",
+          "2026-11-29",
+          "2026-11-30",
+          "2026-12-01",
+          "2026-12-02",
+          "2026-12-03",
+          "2026-12-04",
+          "2026-12-05",
+          "2026-12-06",
+          "2026-12-07",
+          "2026-12-08",
+          "2026-12-09",
+          "2026-12-10",
+          "2026-12-11",
+          "2026-12-12",
+          "2026-12-13",
+          "2026-12-14"
+        ]
+      },
+      "day": {
+        "type": "int",
+        "nulls": 0,
+        "distinct": 31,
+        "values": [
+          "1",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "2",
+          "20",
+          "21",
+          "22",
+          "23",
+          "24",
+          "25",
+          "26",
+          "27",
+          "28",
+          "29",
+          "3",
+          "30",
+          "31",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9"
+        ],
+        "min": "1",
+        "max": "31",
+        "mean": "14.21333333333333333333333333",
+        "total": "1066"
+      },
+      "month": {
+        "type": "int",
+        "nulls": 0,
+        "distinct": 3,
+        "values": [
+          "10",
+          "11",
+          "12"
+        ],
+        "min": "10",
+        "max": "12",
+        "mean": "10.77333333333333333333333333",
+        "total": "808"
+      },
+      "quarter": {
+        "type": "int",
+        "nulls": 0,
+        "distinct": 1,
+        "values": [
+          "4"
+        ],
+        "min": "4",
+        "max": "4",
+        "mean": "4",
+        "total": "300"
+      },
+      "year": {
+        "type": "int",
+        "nulls": 0,
+        "distinct": 1,
+        "values": [
+          "2026"
+        ],
+        "min": "2026",
+        "max": "2026",
+        "mean": "2026",
+        "total": "151950"
+      },
+      "week": {
+        "type": "int",
+        "nulls": 0,
+        "distinct": 12,
+        "values": [
+          "40",
+          "41",
+          "42",
+          "43",
+          "44",
+          "45",
+          "46",
+          "47",
+          "48",
+          "49",
+          "50",
+          "51"
+        ],
+        "min": "40",
+        "max": "51",
+        "mean": "45.28",
+        "total": "3396"
+      },
+      "day_name": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 7,
+        "values": [
+          "Friday",
+          "Monday",
+          "Saturday",
+          "Sunday",
+          "Thursday",
+          "Tuesday",
+          "Wednesday"
+        ]
+      }
+    },
+    "invalid": 0
+  },
+  "dealer_master.csv": {
+    "batch": "DAY1",
+    "table": "dealer",
+    "rows": 3,
+    "keys": [
+      "dealer_code"
+    ],
+    "duplicate_rows": 0,
+    "repeated_keys": 0,
+    "columns": {
+      "dealer_code": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 3,
+        "values": [
+          "DL01",
+          "DL02",
+          "DL03"
+        ]
+      },
+      "dealer_name": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 3,
+        "values": [
+          "Capital Cars Delhi",
+          "Metro Auto Chennai",
+          "Western Motors Pune"
+        ]
+      },
+      "region": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 3,
+        "values": [
+          "North",
+          "South",
+          "West"
+        ]
+      },
+      "city": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 3,
+        "values": [
+          "Chennai",
+          "New Delhi",
+          "Pune"
+        ]
+      },
+      "state": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 3,
+        "values": [
+          "Delhi",
+          "Maharashtra",
+          "Tamil Nadu"
+        ]
+      }
+    },
+    "invalid": 0
+  },
+  "dealer_sales.csv": {
+    "batch": "DAY1",
+    "table": "sales",
+    "rows": 13,
+    "keys": [
+      "invoice_id",
+      "invoice_line_no"
+    ],
+    "duplicate_rows": 0,
+    "repeated_keys": 0,
+    "columns": {
+      "invoice_id": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 13,
+        "values": [
+          "INV00001",
+          "INV00002",
+          "INV00003",
+          "INV00004",
+          "INV00005",
+          "INV00006",
+          "INV00007",
+          "INV00008",
+          "INV00009",
+          "INV00010",
+          "INV00011",
+          "INV00012",
+          "INV00013"
+        ]
+      },
+      "invoice_line_no": {
+        "type": "int",
+        "nulls": 0,
+        "distinct": 1,
+        "values": [
+          "1"
+        ],
+        "min": "1",
+        "max": "1",
+        "mean": "1",
+        "total": "13"
+      },
+      "vin": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 13,
+        "values": [
+          "SYNTHCAR000000001",
+          "SYNTHCAR000000002",
+          "SYNTHCAR000000003",
+          "SYNTHCAR000000004",
+          "SYNTHCAR000000005",
+          "SYNTHCAR000000006",
+          "SYNTHCAR000000007",
+          "SYNTHCAR000000008",
+          "SYNTHCAR000000009",
+          "SYNTHCAR000000010",
+          "SYNTHCAR000000011",
+          "SYNTHCAR000000012",
+          "SYNTHCAR000000013"
+        ]
+      },
+      "dealer_code": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 3,
+        "values": [
+          "DL01",
+          "DL02",
+          "DL03"
+        ]
+      },
+      "invoice_date": {
+        "type": "date",
+        "nulls": 0,
+        "distinct": 8,
+        "values": [
+          "2026-10-09",
+          "2026-10-11",
+          "2026-10-14",
+          "2026-10-15",
+          "2026-10-17",
+          "2026-10-20",
+          "2026-10-21",
+          "2026-10-23"
+        ]
+      },
+      "quantity": {
+        "type": "int",
+        "nulls": 0,
+        "distinct": 1,
+        "values": [
+          "1"
+        ],
+        "min": "1",
+        "max": "1",
+        "mean": "1",
+        "total": "13"
+      },
+      "gross_sales_amount": {
+        "type": "decimal(18,2)",
+        "nulls": 0,
+        "distinct": 4,
+        "values": [
+          "1100000",
+          "1350000",
+          "1600000",
+          "1850000"
+        ],
+        "min": "1100000",
+        "max": "1850000",
+        "mean": "1465384.615384615384615384615",
+        "total": "19050000"
+      },
+      "discount_amount": {
+        "type": "decimal(18,2)",
+        "nulls": 0,
+        "distinct": 12,
+        "values": [
+          "22000.0",
+          "27000.0",
+          "32000.0",
+          "33000.0",
+          "37000.0",
+          "40500.0",
+          "44000.0",
+          "48000.0",
+          "54000.0",
+          "55500.0",
+          "64000.0",
+          "74000.0"
+        ],
+        "min": "22000.0",
+        "max": "74000.0",
+        "mean": "43961.53846153846153846153846",
+        "total": "571500.0"
+      },
+      "net_sales_amount": {
+        "type": "decimal(18,2)",
+        "nulls": 0,
+        "distinct": 12,
+        "values": [
+          "1056000.0",
+          "1067000.0",
+          "1078000.0",
+          "1296000.0",
+          "1309500.0",
+          "1323000.0",
+          "1536000.0",
+          "1552000.0",
+          "1568000.0",
+          "1776000.0",
+          "1794500.0",
+          "1813000.0"
+        ],
+        "min": "1056000.0",
+        "max": "1813000.0",
+        "mean": "1421423.076923076923076923077",
+        "total": "18478500.0"
+      },
+      "currency": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 1,
+        "values": [
+          "INR"
+        ]
+      }
+    },
+    "invalid": 0
+  },
+  "model_catalog.csv": {
+    "batch": "DAY1",
+    "table": "model",
+    "rows": 4,
+    "keys": [
+      "model_code"
+    ],
+    "duplicate_rows": 0,
+    "repeated_keys": 0,
+    "columns": {
+      "model_code": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 4,
+        "values": [
+          "EV003",
+          "SED01",
+          "SUV02",
+          "SUV04"
+        ]
+      },
+      "model_name": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 4,
+        "values": [
+          "Aster",
+          "Nova",
+          "Terra",
+          "Volt"
+        ]
+      },
+      "body_type": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 3,
+        "values": [
+          "Hatchback",
+          "SUV",
+          "Sedan"
+        ]
+      },
+      "engine_type": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 4,
+        "values": [
+          "1.5L Hybrid",
+          "1.5L I4",
+          "2.0L I4",
+          "Electric Motor"
+        ]
+      },
+      "fuel_type": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 4,
+        "values": [
+          "Diesel",
+          "Electric",
+          "Hybrid",
+          "Petrol"
+        ]
+      }
+    },
+    "invalid": 0
+  },
+  "plant_master.csv": {
+    "batch": "DAY1",
+    "table": "plant",
+    "rows": 2,
+    "keys": [
+      "plant_code"
+    ],
+    "duplicate_rows": 0,
+    "repeated_keys": 0,
+    "columns": {
+      "plant_code": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 2,
+        "values": [
+          "PL01",
+          "PL02"
+        ]
+      },
+      "plant_name": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 2,
+        "values": [
+          "Chennai Assembly",
+          "Pune Assembly"
+        ]
+      },
+      "city": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 2,
+        "values": [
+          "Chennai",
+          "Pune"
+        ]
+      },
+      "state": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 2,
+        "values": [
+          "Maharashtra",
+          "Tamil Nadu"
+        ]
+      },
+      "country": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 1,
+        "values": [
+          "India"
+        ]
+      },
+      "daily_capacity_units": {
+        "type": "int",
+        "nulls": 0,
+        "distinct": 2,
+        "values": [
+          "220",
+          "250"
+        ],
+        "min": "220",
+        "max": "250",
+        "mean": "235",
+        "total": "470"
+      }
+    },
+    "invalid": 0
+  },
+  "production_orders_cdc.csv": {
+    "batch": "DAY1",
+    "table": "production",
+    "rows": 20,
+    "keys": [
+      "production_order_id",
+      "vin"
+    ],
+    "duplicate_rows": 0,
+    "repeated_keys": 0,
+    "columns": {
+      "production_order_id": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 20,
+        "values": [
+          "PO00001",
+          "PO00002",
+          "PO00003",
+          "PO00004",
+          "PO00005",
+          "PO00006",
+          "PO00007",
+          "PO00008",
+          "PO00009",
+          "PO00010",
+          "PO00011",
+          "PO00012",
+          "PO00013",
+          "PO00014",
+          "PO00015",
+          "PO00016",
+          "PO00017",
+          "PO00018",
+          "PO00019",
+          "PO00020"
+        ]
+      },
+      "vin": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 20,
+        "values": [
+          "SYNTHCAR000000001",
+          "SYNTHCAR000000002",
+          "SYNTHCAR000000003",
+          "SYNTHCAR000000004",
+          "SYNTHCAR000000005",
+          "SYNTHCAR000000006",
+          "SYNTHCAR000000007",
+          "SYNTHCAR000000008",
+          "SYNTHCAR000000009",
+          "SYNTHCAR000000010",
+          "SYNTHCAR000000011",
+          "SYNTHCAR000000012",
+          "SYNTHCAR000000013",
+          "SYNTHCAR000000014",
+          "SYNTHCAR000000015",
+          "SYNTHCAR000000016",
+          "SYNTHCAR000000017",
+          "SYNTHCAR000000018",
+          "SYNTHCAR000000019",
+          "SYNTHCAR000000020"
+        ]
+      },
+      "plant_code": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 2,
+        "values": [
+          "PL01",
+          "PL02"
+        ]
+      },
+      "planned_start": {
+        "type": "timestamp",
+        "nulls": 0,
+        "distinct": 20,
+        "values": [
+          "2026-10-01T08:00:00",
+          "2026-10-02T08:00:00",
+          "2026-10-03T08:00:00",
+          "2026-10-04T08:00:00",
+          "2026-10-05T08:00:00",
+          "2026-10-06T08:00:00",
+          "2026-10-07T08:00:00",
+          "2026-10-08T08:00:00",
+          "2026-10-09T08:00:00",
+          "2026-10-10T08:00:00",
+          "2026-10-11T08:00:00",
+          "2026-10-12T08:00:00",
+          "2026-10-13T08:00:00",
+          "2026-10-14T08:00:00",
+          "2026-10-15T08:00:00",
+          "2026-10-16T08:00:00",
+          "2026-10-17T08:00:00",
+          "2026-10-18T08:00:00",
+          "2026-10-19T08:00:00",
+          "2026-10-20T08:00:00"
+        ]
+      },
+      "planned_completion": {
+        "type": "timestamp",
+        "nulls": 0,
+        "distinct": 20,
+        "values": [
+          "2026-10-03T17:00:00",
+          "2026-10-04T17:00:00",
+          "2026-10-05T17:00:00",
+          "2026-10-06T17:00:00",
+          "2026-10-07T17:00:00",
+          "2026-10-08T17:00:00",
+          "2026-10-09T17:00:00",
+          "2026-10-10T17:00:00",
+          "2026-10-11T17:00:00",
+          "2026-10-12T17:00:00",
+          "2026-10-13T17:00:00",
+          "2026-10-14T17:00:00",
+          "2026-10-15T17:00:00",
+          "2026-10-16T17:00:00",
+          "2026-10-17T17:00:00",
+          "2026-10-18T17:00:00",
+          "2026-10-19T17:00:00",
+          "2026-10-20T17:00:00",
+          "2026-10-21T17:00:00",
+          "2026-10-22T17:00:00"
+        ]
+      },
+      "actual_start": {
+        "type": "timestamp",
+        "nulls": 0,
+        "distinct": 20,
+        "values": [
+          "2026-10-01T09:00:00",
+          "2026-10-02T09:00:00",
+          "2026-10-03T09:00:00",
+          "2026-10-04T09:00:00",
+          "2026-10-05T09:00:00",
+          "2026-10-06T09:00:00",
+          "2026-10-07T09:00:00",
+          "2026-10-08T09:00:00",
+          "2026-10-09T09:00:00",
+          "2026-10-10T09:00:00",
+          "2026-10-11T09:00:00",
+          "2026-10-12T09:00:00",
+          "2026-10-13T09:00:00",
+          "2026-10-14T09:00:00",
+          "2026-10-15T09:00:00",
+          "2026-10-16T09:00:00",
+          "2026-10-17T09:00:00",
+          "2026-10-18T09:00:00",
+          "2026-10-19T09:00:00",
+          "2026-10-20T09:00:00"
+        ]
+      },
+      "actual_completion": {
+        "type": "timestamp",
+        "nulls": 2,
+        "distinct": 13,
+        "values": [
+          "2026-10-03T16:00:00",
+          "2026-10-04T16:00:00",
+          "2026-10-06T16:00:00",
+          "2026-10-07T16:00:00",
+          "2026-10-09T16:00:00",
+          "2026-10-10T16:00:00",
+          "2026-10-12T16:00:00",
+          "2026-10-13T16:00:00",
+          "2026-10-15T16:00:00",
+          "2026-10-16T16:00:00",
+          "2026-10-18T16:00:00",
+          "2026-10-19T16:00:00",
+          "2026-10-21T16:00:00"
+        ]
+      },
+      "status": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 2,
+        "values": [
+          "Completed",
+          "In Progress"
+        ]
+      },
+      "units_produced": {
+        "type": "int",
+        "nulls": 0,
+        "distinct": 2,
+        "values": [
+          "0",
+          "1"
+        ],
+        "min": "0",
+        "max": "1",
+        "mean": "0.9",
+        "total": "18"
+      },
+      "standard_hours": {
+        "type": "decimal(18,2)",
+        "nulls": 0,
+        "distinct": 1,
+        "values": [
+          "16"
+        ],
+        "min": "16",
+        "max": "16",
+        "mean": "16",
+        "total": "320"
+      },
+      "actual_hours": {
+        "type": "decimal(18,2)",
+        "nulls": 2,
+        "distinct": 5,
+        "values": [
+          "14.0",
+          "15.3",
+          "16.6",
+          "17.9",
+          "19.2"
+        ],
+        "min": "14.0",
+        "max": "19.2",
+        "mean": "16.6",
+        "total": "298.8"
+      }
+    },
+    "invalid": 0
+  },
+  "vehicle_master.csv": {
+    "batch": "DAY1",
+    "table": "vehicle",
+    "rows": 20,
+    "keys": [
+      "vin"
+    ],
+    "duplicate_rows": 0,
+    "repeated_keys": 0,
+    "columns": {
+      "vin": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 20,
+        "values": [
+          "SYNTHCAR000000001",
+          "SYNTHCAR000000002",
+          "SYNTHCAR000000003",
+          "SYNTHCAR000000004",
+          "SYNTHCAR000000005",
+          "SYNTHCAR000000006",
+          "SYNTHCAR000000007",
+          "SYNTHCAR000000008",
+          "SYNTHCAR000000009",
+          "SYNTHCAR000000010",
+          "SYNTHCAR000000011",
+          "SYNTHCAR000000012",
+          "SYNTHCAR000000013",
+          "SYNTHCAR000000014",
+          "SYNTHCAR000000015",
+          "SYNTHCAR000000016",
+          "SYNTHCAR000000017",
+          "SYNTHCAR000000018",
+          "SYNTHCAR000000019",
+          "SYNTHCAR000000020"
+        ]
+      },
+      "model_code": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 4,
+        "values": [
+          "EV003",
+          "SED01",
+          "SUV02",
+          "SUV04"
+        ]
+      },
+      "variant": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 3,
+        "values": [
+          "Base",
+          "Plus",
+          "Premium"
+        ]
+      },
+      "engine_type": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 4,
+        "values": [
+          "1.5L Hybrid",
+          "1.5L I4",
+          "2.0L I4",
+          "Electric Motor"
+        ]
+      },
+      "fuel_type": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 4,
+        "values": [
+          "Diesel",
+          "Electric",
+          "Hybrid",
+          "Petrol"
+        ]
+      },
+      "model_year": {
+        "type": "int",
+        "nulls": 0,
+        "distinct": 1,
+        "values": [
+          "2026"
+        ],
+        "min": "2026",
+        "max": "2026",
+        "mean": "2026",
+        "total": "40520"
+      }
+    },
+    "invalid": 0
+  },
+  "fact_production_day2_incremental.csv": {
+    "batch": "DAY2",
+    "table": "production",
+    "rows": 3,
+    "keys": [
+      "production_order_id",
+      "vin"
+    ],
+    "duplicate_rows": 0,
+    "repeated_keys": 0,
+    "columns": {
+      "batch_id": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 1,
+        "values": [
+          "DAY2"
+        ]
+      },
+      "change_timestamp": {
+        "type": "timestamp",
+        "nulls": 0,
+        "distinct": 1,
+        "values": [
+          "2026-12-16T09:00:00"
+        ]
+      },
+      "operation": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 2,
+        "values": [
+          "INSERT",
+          "UPDATE"
+        ]
+      },
+      "production_order_id": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 3,
+        "values": [
+          "PO00006",
+          "PO00019",
+          "PO00020"
+        ]
+      },
+      "vin": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 3,
+        "values": [
+          "SYNTHCAR000000006",
+          "SYNTHCAR000000019",
+          "SYNTHCAR000000020"
+        ]
+      },
+      "plant_code": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 2,
+        "values": [
+          "PL01",
+          "PL02"
+        ]
+      },
+      "completion_date": {
+        "type": "date",
+        "nulls": 0,
+        "distinct": 3,
+        "values": [
+          "2026-10-09",
+          "2026-10-22",
+          "2026-10-23"
+        ]
+      },
+      "units_produced": {
+        "type": "int",
+        "nulls": 0,
+        "distinct": 1,
+        "values": [
+          "1"
+        ],
+        "min": "1",
+        "max": "1",
+        "mean": "1",
+        "total": "3"
+      },
+      "actual_hours": {
+        "type": "decimal(18,2)",
+        "nulls": 0,
+        "distinct": 3,
+        "values": [
+          "17.1",
+          "18.2",
+          "19.4"
+        ],
+        "min": "17.1",
+        "max": "19.4",
+        "mean": "18.23333333333333333333333333",
+        "total": "54.7"
+      },
+      "rework_hours": {
+        "type": "decimal(18,2)",
+        "nulls": 0,
+        "distinct": 2,
+        "values": [
+          "0",
+          "1.5"
+        ],
+        "min": "0",
+        "max": "1.5",
+        "mean": "1.0",
+        "total": "3.0"
+      },
+      "defect_count": {
+        "type": "int",
+        "nulls": 0,
+        "distinct": 2,
+        "values": [
+          "0",
+          "1"
+        ],
+        "min": "0",
+        "max": "1",
+        "mean": "0.6666666666666666666666666667",
+        "total": "2"
+      },
+      "primary_defect_code": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 2,
+        "values": [
+          "NONE",
+          "PAINT"
+        ]
+      },
+      "first_pass_flag": {
+        "type": "int",
+        "nulls": 0,
+        "distinct": 2,
+        "values": [
+          "0",
+          "1"
+        ],
+        "min": "0",
+        "max": "1",
+        "mean": "0.3333333333333333333333333333",
+        "total": "1"
+      }
+    },
+    "invalid": 0
+  },
+  "fact_sales_day2_incremental.csv": {
+    "batch": "DAY2",
+    "table": "sales",
+    "rows": 4,
+    "keys": [
+      "invoice_id",
+      "invoice_line_no"
+    ],
+    "duplicate_rows": 0,
+    "repeated_keys": 0,
+    "columns": {
+      "batch_id": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 1,
+        "values": [
+          "DAY2"
+        ]
+      },
+      "change_timestamp": {
+        "type": "timestamp",
+        "nulls": 0,
+        "distinct": 3,
+        "values": [
+          "2026-12-16T09:05:00",
+          "2026-12-16T09:10:00",
+          "2026-12-16T09:15:00"
+        ]
+      },
+      "operation": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 3,
+        "values": [
+          "DELETE",
+          "INSERT",
+          "UPDATE"
+        ]
+      },
+      "invoice_id": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 4,
+        "values": [
+          "INV00005",
+          "INV00008",
+          "INV00014",
+          "INV00015"
+        ]
+      },
+      "invoice_line_no": {
+        "type": "int",
+        "nulls": 0,
+        "distinct": 1,
+        "values": [
+          "1"
+        ],
+        "min": "1",
+        "max": "1",
+        "mean": "1",
+        "total": "4"
+      },
+      "vin": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 4,
+        "values": [
+          "SYNTHCAR000000005",
+          "SYNTHCAR000000008",
+          "SYNTHCAR000000014",
+          "SYNTHCAR000000015"
+        ]
+      },
+      "dealer_code": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 3,
+        "values": [
+          "DL01",
+          "DL02",
+          "DL03"
+        ]
+      },
+      "invoice_date": {
+        "type": "date",
+        "nulls": 0,
+        "distinct": 3,
+        "values": [
+          "2026-10-17",
+          "2026-11-01",
+          "2026-11-02"
+        ]
+      },
+      "units_sold": {
+        "type": "int",
+        "nulls": 0,
+        "distinct": 1,
+        "values": [
+          "1"
+        ],
+        "min": "1",
+        "max": "1",
+        "mean": "1",
+        "total": "4"
+      },
+      "gross_amount": {
+        "type": "decimal(18,2)",
+        "nulls": 0,
+        "distinct": 4,
+        "values": [
+          "1100000",
+          "1350000.0",
+          "1400000",
+          "1650000"
+        ],
+        "min": "1100000",
+        "max": "1650000",
+        "mean": "1375000.0",
+        "total": "5500000.0"
+      },
+      "discount_amount": {
+        "type": "decimal(18,2)",
+        "nulls": 0,
+        "distinct": 4,
+        "values": [
+          "42000.0",
+          "44000.0",
+          "49500.0",
+          "59000.0"
+        ],
+        "min": "42000.0",
+        "max": "59000.0",
+        "mean": "48625.0",
+        "total": "194500.0"
+      },
+      "net_sales_amount": {
+        "type": "decimal(18,2)",
+        "nulls": 0,
+        "distinct": 4,
+        "values": [
+          "1056000.0",
+          "1291000.0",
+          "1358000.0",
+          "1600500.0"
+        ],
+        "min": "1056000.0",
+        "max": "1600500.0",
+        "mean": "1326375.0",
+        "total": "5305500.0"
+      },
+      "currency": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 1,
+        "values": [
+          "INR"
+        ]
+      }
+    },
+    "invalid": 0
+  },
+  "fact_production_day3_incremental.csv": {
+    "batch": "DAY3",
+    "table": "production",
+    "rows": 3,
+    "keys": [
+      "production_order_id",
+      "vin"
+    ],
+    "duplicate_rows": 0,
+    "repeated_keys": 0,
+    "columns": {
+      "batch_id": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 1,
+        "values": [
+          "DAY3"
+        ]
+      },
+      "change_timestamp": {
+        "type": "timestamp",
+        "nulls": 0,
+        "distinct": 1,
+        "values": [
+          "2026-12-17T09:00:00"
+        ]
+      },
+      "operation": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 2,
+        "values": [
+          "DELETE",
+          "UPDATE"
+        ]
+      },
+      "production_order_id": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 3,
+        "values": [
+          "PO00012",
+          "PO00018",
+          "PO00020"
+        ]
+      },
+      "vin": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 3,
+        "values": [
+          "SYNTHCAR000000012",
+          "SYNTHCAR000000018",
+          "SYNTHCAR000000020"
+        ]
+      },
+      "plant_code": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 1,
+        "values": [
+          "PL01"
+        ]
+      },
+      "completion_date": {
+        "type": "date",
+        "nulls": 0,
+        "distinct": 3,
+        "values": [
+          "2026-10-15",
+          "2026-10-21",
+          "2026-10-23"
+        ]
+      },
+      "units_produced": {
+        "type": "int",
+        "nulls": 0,
+        "distinct": 1,
+        "values": [
+          "1"
+        ],
+        "min": "1",
+        "max": "1",
+        "mean": "1",
+        "total": "3"
+      },
+      "actual_hours": {
+        "type": "decimal(18,2)",
+        "nulls": 0,
+        "distinct": 3,
+        "values": [
+          "17.9",
+          "18.6",
+          "20.2"
+        ],
+        "min": "17.9",
+        "max": "20.2",
+        "mean": "18.9",
+        "total": "56.7"
+      },
+      "rework_hours": {
+        "type": "decimal(18,2)",
+        "nulls": 0,
+        "distinct": 2,
+        "values": [
+          "0",
+          "3.0"
+        ],
+        "min": "0",
+        "max": "3.0",
+        "mean": "2.0",
+        "total": "6.0"
+      },
+      "defect_count": {
+        "type": "int",
+        "nulls": 0,
+        "distinct": 2,
+        "values": [
+          "0",
+          "2"
+        ],
+        "min": "0",
+        "max": "2",
+        "mean": "1.333333333333333333333333333",
+        "total": "4"
+      },
+      "primary_defect_code": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 2,
+        "values": [
+          "NONE",
+          "PAINT"
+        ]
+      },
+      "first_pass_flag": {
+        "type": "int",
+        "nulls": 0,
+        "distinct": 2,
+        "values": [
+          "0",
+          "1"
+        ],
+        "min": "0",
+        "max": "1",
+        "mean": "0.3333333333333333333333333333",
+        "total": "1"
+      }
+    },
+    "invalid": 0
+  },
+  "fact_sales_day3_incremental.csv": {
+    "batch": "DAY3",
+    "table": "sales",
+    "rows": 4,
+    "keys": [
+      "invoice_id",
+      "invoice_line_no"
+    ],
+    "duplicate_rows": 0,
+    "repeated_keys": 0,
+    "columns": {
+      "batch_id": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 1,
+        "values": [
+          "DAY3"
+        ]
+      },
+      "change_timestamp": {
+        "type": "timestamp",
+        "nulls": 0,
+        "distinct": 3,
+        "values": [
+          "2026-12-17T09:05:00",
+          "2026-12-17T09:10:00",
+          "2026-12-17T09:15:00"
+        ]
+      },
+      "operation": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 3,
+        "values": [
+          "DELETE",
+          "INSERT",
+          "UPDATE"
+        ]
+      },
+      "invoice_id": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 4,
+        "values": [
+          "INV00010",
+          "INV00014",
+          "INV00016",
+          "INV00017"
+        ]
+      },
+      "invoice_line_no": {
+        "type": "int",
+        "nulls": 0,
+        "distinct": 1,
+        "values": [
+          "1"
+        ],
+        "min": "1",
+        "max": "1",
+        "mean": "1",
+        "total": "4"
+      },
+      "vin": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 4,
+        "values": [
+          "SYNTHCAR000000010",
+          "SYNTHCAR000000014",
+          "SYNTHCAR000000016",
+          "SYNTHCAR000000017"
+        ]
+      },
+      "dealer_code": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 3,
+        "values": [
+          "DL01",
+          "DL02",
+          "DL03"
+        ]
+      },
+      "invoice_date": {
+        "type": "date",
+        "nulls": 0,
+        "distinct": 4,
+        "values": [
+          "2026-10-21",
+          "2026-11-01",
+          "2026-11-04",
+          "2026-11-05"
+        ]
+      },
+      "units_sold": {
+        "type": "int",
+        "nulls": 0,
+        "distinct": 1,
+        "values": [
+          "1"
+        ],
+        "min": "1",
+        "max": "1",
+        "mean": "1",
+        "total": "4"
+      },
+      "gross_amount": {
+        "type": "decimal(18,2)",
+        "nulls": 0,
+        "distinct": 4,
+        "values": [
+          "1400000",
+          "1450000",
+          "1600000",
+          "1900000"
+        ],
+        "min": "1400000",
+        "max": "1900000",
+        "mean": "1587500",
+        "total": "6350000"
+      },
+      "discount_amount": {
+        "type": "decimal(18,2)",
+        "nulls": 0,
+        "distinct": 4,
+        "values": [
+          "29000.0",
+          "48000.0",
+          "52000",
+          "76000.0"
+        ],
+        "min": "29000.0",
+        "max": "76000.0",
+        "mean": "51250.0",
+        "total": "205000.0"
+      },
+      "net_sales_amount": {
+        "type": "decimal(18,2)",
+        "nulls": 0,
+        "distinct": 4,
+        "values": [
+          "1348000",
+          "1421000.0",
+          "1552000.0",
+          "1824000.0"
+        ],
+        "min": "1348000",
+        "max": "1824000.0",
+        "mean": "1536250.0",
+        "total": "6145000.0"
+      },
+      "currency": {
+        "type": "string",
+        "nulls": 0,
+        "distinct": 1,
+        "values": [
+          "INR"
+        ]
+      }
+    },
+    "invalid": 0
+  }
+}
