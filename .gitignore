@@ -1,24 +1,2 @@
-__pycache__/
-*.pyc
-.venv/
-.build/
-.pytest_cache/
-.sparkStaging/
-spark-warehouse/
-metastore_db/
-derby.log
-.env*
-!.env.example
-.aws/
-.terraform/
-*.tfstate*
-*.tfvars*
-*.tfplan
-crash.log
-*.pem
-*.key
-*.zip
-*.log
-reports/live/
-.ruff_cache/
-*.tfstate.lock.info
+# Created by pytest automatically.
+*
