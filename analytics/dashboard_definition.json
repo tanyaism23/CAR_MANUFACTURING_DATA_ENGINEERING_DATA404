@@ -1,0 +1,1477 @@
+{
+  "DataSetIdentifierDeclarations": [
+    {
+      "Identifier": "manufacturing",
+      "DataSetArn": "${manufacturing}"
+    },
+    {
+      "Identifier": "sales",
+      "DataSetArn": "${sales}"
+    },
+    {
+      "Identifier": "audit",
+      "DataSetArn": "${audit}"
+    }
+  ],
+  "Sheets": [
+    {
+      "SheetId": "manufacturing",
+      "Name": "Manufacturing and quality",
+      "Visuals": [
+        {
+          "KPIVisual": {
+            "VisualId": "manufacturing-card-units",
+            "Title": {
+              "Visibility": "VISIBLE",
+              "FormatText": {
+                "PlainText": "Completed vehicles"
+              }
+            },
+            "ChartConfiguration": {
+              "FieldWells": {
+                "Values": [
+                  {
+                    "NumericalMeasureField": {
+                      "FieldId": "manufacturing-units",
+                      "Column": {
+                        "DataSetIdentifier": "manufacturing",
+                        "ColumnName": "units"
+                      },
+                      "AggregationFunction": {
+                        "SimpleNumericalAggregation": "SUM"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "KPIVisual": {
+            "VisualId": "manufacturing-card-work_hours",
+            "Title": {
+              "Visibility": "VISIBLE",
+              "FormatText": {
+                "PlainText": "Work hours per vehicle"
+              }
+            },
+            "ChartConfiguration": {
+              "FieldWells": {
+                "Values": [
+                  {
+                    "NumericalMeasureField": {
+                      "FieldId": "manufacturing-work_hours",
+                      "Column": {
+                        "DataSetIdentifier": "manufacturing",
+                        "ColumnName": "work_hours"
+                      },
+                      "AggregationFunction": {
+                        "SimpleNumericalAggregation": "AVERAGE"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "KPIVisual": {
+            "VisualId": "manufacturing-card-cycle_hours",
+            "Title": {
+              "Visibility": "VISIBLE",
+              "FormatText": {
+                "PlainText": "Elapsed hours \u2022 timed only"
+              }
+            },
+            "ChartConfiguration": {
+              "FieldWells": {
+                "Values": [
+                  {
+                    "NumericalMeasureField": {
+                      "FieldId": "manufacturing-cycle_hours",
+                      "Column": {
+                        "DataSetIdentifier": "manufacturing",
+                        "ColumnName": "cycle_hours"
+                      },
+                      "AggregationFunction": {
+                        "SimpleNumericalAggregation": "AVERAGE"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "KPIVisual": {
+            "VisualId": "manufacturing-card-aging",
+            "Title": {
+              "Visibility": "VISIBLE",
+              "FormatText": {
+                "PlainText": "Unsold aging proxy \u2022 days"
+              }
+            },
+            "ChartConfiguration": {
+              "FieldWells": {
+                "Values": [
+                  {
+                    "NumericalMeasureField": {
+                      "FieldId": "manufacturing-aging",
+                      "Column": {
+                        "DataSetIdentifier": "manufacturing",
+                        "ColumnName": "aging"
+                      },
+                      "AggregationFunction": {
+                        "SimpleNumericalAggregation": "AVERAGE"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "KPIVisual": {
+            "VisualId": "manufacturing-card-coverage",
+            "Title": {
+              "Visibility": "VISIBLE",
+              "FormatText": {
+                "PlainText": "Inspection coverage %"
+              }
+            },
+            "ChartConfiguration": {
+              "FieldWells": {
+                "Values": [
+                  {
+                    "NumericalMeasureField": {
+                      "FieldId": "manufacturing-coverage",
+                      "Column": {
+                        "DataSetIdentifier": "manufacturing",
+                        "ColumnName": "coverage"
+                      },
+                      "AggregationFunction": {
+                        "SimpleNumericalAggregation": "AVERAGE"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "KPIVisual": {
+            "VisualId": "manufacturing-card-first_pass",
+            "Title": {
+              "Visibility": "VISIBLE",
+              "FormatText": {
+                "PlainText": "Inspected \u2022 first pass %"
+              }
+            },
+            "ChartConfiguration": {
+              "FieldWells": {
+                "Values": [
+                  {
+                    "NumericalMeasureField": {
+                      "FieldId": "manufacturing-first_pass",
+                      "Column": {
+                        "DataSetIdentifier": "manufacturing",
+                        "ColumnName": "first_pass"
+                      },
+                      "AggregationFunction": {
+                        "SimpleNumericalAggregation": "AVERAGE"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "KPIVisual": {
+            "VisualId": "manufacturing-card-defects",
+            "Title": {
+              "Visibility": "VISIBLE",
+              "FormatText": {
+                "PlainText": "Inspected \u2022 defects per 100"
+              }
+            },
+            "ChartConfiguration": {
+              "FieldWells": {
+                "Values": [
+                  {
+                    "NumericalMeasureField": {
+                      "FieldId": "manufacturing-defects",
+                      "Column": {
+                        "DataSetIdentifier": "manufacturing",
+                        "ColumnName": "defects"
+                      },
+                      "AggregationFunction": {
+                        "SimpleNumericalAggregation": "AVERAGE"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "KPIVisual": {
+            "VisualId": "manufacturing-card-rework_hours",
+            "Title": {
+              "Visibility": "VISIBLE",
+              "FormatText": {
+                "PlainText": "Inspected \u2022 rework hours per vehicle"
+              }
+            },
+            "ChartConfiguration": {
+              "FieldWells": {
+                "Values": [
+                  {
+                    "NumericalMeasureField": {
+                      "FieldId": "manufacturing-rework_hours",
+                      "Column": {
+                        "DataSetIdentifier": "manufacturing",
+                        "ColumnName": "rework_hours"
+                      },
+                      "AggregationFunction": {
+                        "SimpleNumericalAggregation": "AVERAGE"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "BarChartVisual": {
+            "VisualId": "manufacturing-chart-plant",
+            "Title": {
+              "Visibility": "VISIBLE",
+              "FormatText": {
+                "PlainText": "Units by plant"
+              }
+            },
+            "ChartConfiguration": {
+              "FieldWells": {
+                "BarChartAggregatedFieldWells": {
+                  "Category": [
+                    {
+                      "CategoricalDimensionField": {
+                        "FieldId": "manufacturing-plant",
+                        "Column": {
+                          "DataSetIdentifier": "manufacturing",
+                          "ColumnName": "plant"
+                        }
+                      }
+                    }
+                  ],
+                  "Values": [
+                    {
+                      "NumericalMeasureField": {
+                        "FieldId": "manufacturing-units",
+                        "Column": {
+                          "DataSetIdentifier": "manufacturing",
+                          "ColumnName": "units"
+                        },
+                        "AggregationFunction": {
+                          "SimpleNumericalAggregation": "SUM"
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "Orientation": "HORIZONTAL"
+            }
+          }
+        },
+        {
+          "BarChartVisual": {
+            "VisualId": "manufacturing-chart-model",
+            "Title": {
+              "Visibility": "VISIBLE",
+              "FormatText": {
+                "PlainText": "Units by model"
+              }
+            },
+            "ChartConfiguration": {
+              "FieldWells": {
+                "BarChartAggregatedFieldWells": {
+                  "Category": [
+                    {
+                      "CategoricalDimensionField": {
+                        "FieldId": "manufacturing-model",
+                        "Column": {
+                          "DataSetIdentifier": "manufacturing",
+                          "ColumnName": "model"
+                        }
+                      }
+                    }
+                  ],
+                  "Values": [
+                    {
+                      "NumericalMeasureField": {
+                        "FieldId": "manufacturing-units",
+                        "Column": {
+                          "DataSetIdentifier": "manufacturing",
+                          "ColumnName": "units"
+                        },
+                        "AggregationFunction": {
+                          "SimpleNumericalAggregation": "SUM"
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "Orientation": "HORIZONTAL"
+            }
+          }
+        }
+      ],
+      "FilterControls": [
+        {
+          "Dropdown": {
+            "FilterControlId": "ctrl-manufacturing-filter-plant",
+            "SourceFilterId": "manufacturing-filter-plant",
+            "Title": "Plant",
+            "Type": "MULTI_SELECT"
+          }
+        },
+        {
+          "Dropdown": {
+            "FilterControlId": "ctrl-manufacturing-filter-model",
+            "SourceFilterId": "manufacturing-filter-model",
+            "Title": "Model",
+            "Type": "MULTI_SELECT"
+          }
+        },
+        {
+          "Dropdown": {
+            "FilterControlId": "ctrl-manufacturing-filter-completed",
+            "SourceFilterId": "manufacturing-filter-completed",
+            "Title": "Completed",
+            "Type": "MULTI_SELECT"
+          }
+        }
+      ],
+      "Layouts": [
+        {
+          "Configuration": {
+            "GridLayout": {
+              "Elements": [
+                {
+                  "ElementId": "ctrl-manufacturing-filter-plant",
+                  "ElementType": "FILTER_CONTROL",
+                  "ColumnIndex": 0,
+                  "RowIndex": 0,
+                  "ColumnSpan": 12,
+                  "RowSpan": 3
+                },
+                {
+                  "ElementId": "ctrl-manufacturing-filter-model",
+                  "ElementType": "FILTER_CONTROL",
+                  "ColumnIndex": 12,
+                  "RowIndex": 0,
+                  "ColumnSpan": 12,
+                  "RowSpan": 3
+                },
+                {
+                  "ElementId": "ctrl-manufacturing-filter-completed",
+                  "ElementType": "FILTER_CONTROL",
+                  "ColumnIndex": 24,
+                  "RowIndex": 0,
+                  "ColumnSpan": 12,
+                  "RowSpan": 3
+                },
+                {
+                  "ElementId": "manufacturing-card-units",
+                  "ElementType": "VISUAL",
+                  "ColumnIndex": 0,
+                  "RowIndex": 3,
+                  "ColumnSpan": 9,
+                  "RowSpan": 6
+                },
+                {
+                  "ElementId": "manufacturing-card-work_hours",
+                  "ElementType": "VISUAL",
+                  "ColumnIndex": 9,
+                  "RowIndex": 3,
+                  "ColumnSpan": 9,
+                  "RowSpan": 6
+                },
+                {
+                  "ElementId": "manufacturing-card-cycle_hours",
+                  "ElementType": "VISUAL",
+                  "ColumnIndex": 18,
+                  "RowIndex": 3,
+                  "ColumnSpan": 9,
+                  "RowSpan": 6
+                },
+                {
+                  "ElementId": "manufacturing-card-aging",
+                  "ElementType": "VISUAL",
+                  "ColumnIndex": 27,
+                  "RowIndex": 3,
+                  "ColumnSpan": 9,
+                  "RowSpan": 6
+                },
+                {
+                  "ElementId": "manufacturing-card-coverage",
+                  "ElementType": "VISUAL",
+                  "ColumnIndex": 0,
+                  "RowIndex": 9,
+                  "ColumnSpan": 9,
+                  "RowSpan": 6
+                },
+                {
+                  "ElementId": "manufacturing-card-first_pass",
+                  "ElementType": "VISUAL",
+                  "ColumnIndex": 9,
+                  "RowIndex": 9,
+                  "ColumnSpan": 9,
+                  "RowSpan": 6
+                },
+                {
+                  "ElementId": "manufacturing-card-defects",
+                  "ElementType": "VISUAL",
+                  "ColumnIndex": 18,
+                  "RowIndex": 9,
+                  "ColumnSpan": 9,
+                  "RowSpan": 6
+                },
+                {
+                  "ElementId": "manufacturing-card-rework_hours",
+                  "ElementType": "VISUAL",
+                  "ColumnIndex": 27,
+                  "RowIndex": 9,
+                  "ColumnSpan": 9,
+                  "RowSpan": 6
+                },
+                {
+                  "ElementId": "manufacturing-chart-plant",
+                  "ElementType": "VISUAL",
+                  "ColumnIndex": 0,
+                  "RowIndex": 15,
+                  "ColumnSpan": 18,
+                  "RowSpan": 13
+                },
+                {
+                  "ElementId": "manufacturing-chart-model",
+                  "ElementType": "VISUAL",
+                  "ColumnIndex": 18,
+                  "RowIndex": 15,
+                  "ColumnSpan": 18,
+                  "RowSpan": 13
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "SheetId": "sales",
+      "Name": "Sales and revenue \u00b7 INR",
+      "Visuals": [
+        {
+          "KPIVisual": {
+            "VisualId": "sales-card-units",
+            "Title": {
+              "Visibility": "VISIBLE",
+              "FormatText": {
+                "PlainText": "Net vehicles sold"
+              }
+            },
+            "ChartConfiguration": {
+              "FieldWells": {
+                "Values": [
+                  {
+                    "NumericalMeasureField": {
+                      "FieldId": "sales-units",
+                      "Column": {
+                        "DataSetIdentifier": "sales",
+                        "ColumnName": "units"
+                      },
+                      "AggregationFunction": {
+                        "SimpleNumericalAggregation": "SUM"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "KPIVisual": {
+            "VisualId": "sales-card-revenue",
+            "Title": {
+              "Visibility": "VISIBLE",
+              "FormatText": {
+                "PlainText": "Net revenue \u2022 INR"
+              }
+            },
+            "ChartConfiguration": {
+              "FieldWells": {
+                "Values": [
+                  {
+                    "NumericalMeasureField": {
+                      "FieldId": "sales-revenue",
+                      "Column": {
+                        "DataSetIdentifier": "sales",
+                        "ColumnName": "revenue"
+                      },
+                      "AggregationFunction": {
+                        "SimpleNumericalAggregation": "SUM"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "KPIVisual": {
+            "VisualId": "sales-card-gross",
+            "Title": {
+              "Visibility": "VISIBLE",
+              "FormatText": {
+                "PlainText": "Gross \u2022 INR"
+              }
+            },
+            "ChartConfiguration": {
+              "FieldWells": {
+                "Values": [
+                  {
+                    "NumericalMeasureField": {
+                      "FieldId": "sales-gross",
+                      "Column": {
+                        "DataSetIdentifier": "sales",
+                        "ColumnName": "gross"
+                      },
+                      "AggregationFunction": {
+                        "SimpleNumericalAggregation": "SUM"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "KPIVisual": {
+            "VisualId": "sales-card-discount",
+            "Title": {
+              "Visibility": "VISIBLE",
+              "FormatText": {
+                "PlainText": "Discounts \u2022 INR"
+              }
+            },
+            "ChartConfiguration": {
+              "FieldWells": {
+                "Values": [
+                  {
+                    "NumericalMeasureField": {
+                      "FieldId": "sales-discount",
+                      "Column": {
+                        "DataSetIdentifier": "sales",
+                        "ColumnName": "discount"
+                      },
+                      "AggregationFunction": {
+                        "SimpleNumericalAggregation": "SUM"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "KPIVisual": {
+            "VisualId": "sales-card-positive_sale",
+            "Title": {
+              "Visibility": "VISIBLE",
+              "FormatText": {
+                "PlainText": "Average selling price \u2022 INR"
+              }
+            },
+            "ChartConfiguration": {
+              "FieldWells": {
+                "Values": [
+                  {
+                    "NumericalMeasureField": {
+                      "FieldId": "sales-positive_sale",
+                      "Column": {
+                        "DataSetIdentifier": "sales",
+                        "ColumnName": "positive_sale"
+                      },
+                      "AggregationFunction": {
+                        "SimpleNumericalAggregation": "AVERAGE"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "KPIVisual": {
+            "VisualId": "sales-card-lead_days",
+            "Title": {
+              "Visibility": "VISIBLE",
+              "FormatText": {
+                "PlainText": "Completion to sale \u2022 days"
+              }
+            },
+            "ChartConfiguration": {
+              "FieldWells": {
+                "Values": [
+                  {
+                    "NumericalMeasureField": {
+                      "FieldId": "sales-lead_days",
+                      "Column": {
+                        "DataSetIdentifier": "sales",
+                        "ColumnName": "lead_days"
+                      },
+                      "AggregationFunction": {
+                        "SimpleNumericalAggregation": "AVERAGE"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "KPIVisual": {
+            "VisualId": "sales-card-rate",
+            "Title": {
+              "Visibility": "VISIBLE",
+              "FormatText": {
+                "PlainText": "Discount rate %"
+              }
+            },
+            "ChartConfiguration": {
+              "FieldWells": {
+                "Values": [
+                  {
+                    "CalculatedMeasureField": {
+                      "FieldId": "sales-rate",
+                      "Expression": "100 * sum({discount}) / nullIf(sum({gross}),0)"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "BarChartVisual": {
+            "VisualId": "sales-chart-dealer",
+            "Title": {
+              "Visibility": "VISIBLE",
+              "FormatText": {
+                "PlainText": "Units by dealer"
+              }
+            },
+            "ChartConfiguration": {
+              "FieldWells": {
+                "BarChartAggregatedFieldWells": {
+                  "Category": [
+                    {
+                      "CategoricalDimensionField": {
+                        "FieldId": "sales-dealer",
+                        "Column": {
+                          "DataSetIdentifier": "sales",
+                          "ColumnName": "dealer"
+                        }
+                      }
+                    }
+                  ],
+                  "Values": [
+                    {
+                      "NumericalMeasureField": {
+                        "FieldId": "sales-units",
+                        "Column": {
+                          "DataSetIdentifier": "sales",
+                          "ColumnName": "units"
+                        },
+                        "AggregationFunction": {
+                          "SimpleNumericalAggregation": "SUM"
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "Orientation": "HORIZONTAL"
+            }
+          }
+        },
+        {
+          "BarChartVisual": {
+            "VisualId": "sales-chart-region",
+            "Title": {
+              "Visibility": "VISIBLE",
+              "FormatText": {
+                "PlainText": "Revenue by region"
+              }
+            },
+            "ChartConfiguration": {
+              "FieldWells": {
+                "BarChartAggregatedFieldWells": {
+                  "Category": [
+                    {
+                      "CategoricalDimensionField": {
+                        "FieldId": "sales-region",
+                        "Column": {
+                          "DataSetIdentifier": "sales",
+                          "ColumnName": "region"
+                        }
+                      }
+                    }
+                  ],
+                  "Values": [
+                    {
+                      "NumericalMeasureField": {
+                        "FieldId": "sales-revenue",
+                        "Column": {
+                          "DataSetIdentifier": "sales",
+                          "ColumnName": "revenue"
+                        },
+                        "AggregationFunction": {
+                          "SimpleNumericalAggregation": "SUM"
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "Orientation": "HORIZONTAL"
+            }
+          }
+        },
+        {
+          "BarChartVisual": {
+            "VisualId": "sales-chart-model",
+            "Title": {
+              "Visibility": "VISIBLE",
+              "FormatText": {
+                "PlainText": "Units by model"
+              }
+            },
+            "ChartConfiguration": {
+              "FieldWells": {
+                "BarChartAggregatedFieldWells": {
+                  "Category": [
+                    {
+                      "CategoricalDimensionField": {
+                        "FieldId": "sales-model",
+                        "Column": {
+                          "DataSetIdentifier": "sales",
+                          "ColumnName": "model"
+                        }
+                      }
+                    }
+                  ],
+                  "Values": [
+                    {
+                      "NumericalMeasureField": {
+                        "FieldId": "sales-units",
+                        "Column": {
+                          "DataSetIdentifier": "sales",
+                          "ColumnName": "units"
+                        },
+                        "AggregationFunction": {
+                          "SimpleNumericalAggregation": "SUM"
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "Orientation": "HORIZONTAL"
+            }
+          }
+        }
+      ],
+      "FilterControls": [
+        {
+          "Dropdown": {
+            "FilterControlId": "ctrl-sales-filter-region",
+            "SourceFilterId": "sales-filter-region",
+            "Title": "Region",
+            "Type": "MULTI_SELECT"
+          }
+        },
+        {
+          "Dropdown": {
+            "FilterControlId": "ctrl-sales-filter-dealer",
+            "SourceFilterId": "sales-filter-dealer",
+            "Title": "Dealer",
+            "Type": "MULTI_SELECT"
+          }
+        },
+        {
+          "Dropdown": {
+            "FilterControlId": "ctrl-sales-filter-model",
+            "SourceFilterId": "sales-filter-model",
+            "Title": "Model",
+            "Type": "MULTI_SELECT"
+          }
+        },
+        {
+          "Dropdown": {
+            "FilterControlId": "ctrl-sales-filter-invoiced",
+            "SourceFilterId": "sales-filter-invoiced",
+            "Title": "Invoiced",
+            "Type": "MULTI_SELECT"
+          }
+        }
+      ],
+      "Layouts": [
+        {
+          "Configuration": {
+            "GridLayout": {
+              "Elements": [
+                {
+                  "ElementId": "ctrl-sales-filter-region",
+                  "ElementType": "FILTER_CONTROL",
+                  "ColumnIndex": 0,
+                  "RowIndex": 0,
+                  "ColumnSpan": 9,
+                  "RowSpan": 3
+                },
+                {
+                  "ElementId": "ctrl-sales-filter-dealer",
+                  "ElementType": "FILTER_CONTROL",
+                  "ColumnIndex": 9,
+                  "RowIndex": 0,
+                  "ColumnSpan": 9,
+                  "RowSpan": 3
+                },
+                {
+                  "ElementId": "ctrl-sales-filter-model",
+                  "ElementType": "FILTER_CONTROL",
+                  "ColumnIndex": 18,
+                  "RowIndex": 0,
+                  "ColumnSpan": 9,
+                  "RowSpan": 3
+                },
+                {
+                  "ElementId": "ctrl-sales-filter-invoiced",
+                  "ElementType": "FILTER_CONTROL",
+                  "ColumnIndex": 27,
+                  "RowIndex": 0,
+                  "ColumnSpan": 9,
+                  "RowSpan": 3
+                },
+                {
+                  "ElementId": "sales-card-units",
+                  "ElementType": "VISUAL",
+                  "ColumnIndex": 0,
+                  "RowIndex": 3,
+                  "ColumnSpan": 9,
+                  "RowSpan": 6
+                },
+                {
+                  "ElementId": "sales-card-revenue",
+                  "ElementType": "VISUAL",
+                  "ColumnIndex": 9,
+                  "RowIndex": 3,
+                  "ColumnSpan": 9,
+                  "RowSpan": 6
+                },
+                {
+                  "ElementId": "sales-card-gross",
+                  "ElementType": "VISUAL",
+                  "ColumnIndex": 18,
+                  "RowIndex": 3,
+                  "ColumnSpan": 9,
+                  "RowSpan": 6
+                },
+                {
+                  "ElementId": "sales-card-discount",
+                  "ElementType": "VISUAL",
+                  "ColumnIndex": 27,
+                  "RowIndex": 3,
+                  "ColumnSpan": 9,
+                  "RowSpan": 6
+                },
+                {
+                  "ElementId": "sales-card-positive_sale",
+                  "ElementType": "VISUAL",
+                  "ColumnIndex": 0,
+                  "RowIndex": 9,
+                  "ColumnSpan": 9,
+                  "RowSpan": 6
+                },
+                {
+                  "ElementId": "sales-card-lead_days",
+                  "ElementType": "VISUAL",
+                  "ColumnIndex": 9,
+                  "RowIndex": 9,
+                  "ColumnSpan": 9,
+                  "RowSpan": 6
+                },
+                {
+                  "ElementId": "sales-card-rate",
+                  "ElementType": "VISUAL",
+                  "ColumnIndex": 18,
+                  "RowIndex": 9,
+                  "ColumnSpan": 9,
+                  "RowSpan": 6
+                },
+                {
+                  "ElementId": "sales-chart-dealer",
+                  "ElementType": "VISUAL",
+                  "ColumnIndex": 0,
+                  "RowIndex": 15,
+                  "ColumnSpan": 12,
+                  "RowSpan": 13
+                },
+                {
+                  "ElementId": "sales-chart-region",
+                  "ElementType": "VISUAL",
+                  "ColumnIndex": 12,
+                  "RowIndex": 15,
+                  "ColumnSpan": 12,
+                  "RowSpan": 13
+                },
+                {
+                  "ElementId": "sales-chart-model",
+                  "ElementType": "VISUAL",
+                  "ColumnIndex": 24,
+                  "RowIndex": 15,
+                  "ColumnSpan": 12,
+                  "RowSpan": 13
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "SheetId": "audit",
+      "Name": "Pipeline audit \u00b7 approved batches",
+      "Visuals": [
+        {
+          "TableVisual": {
+            "VisualId": "ledger",
+            "Title": {
+              "Visibility": "VISIBLE",
+              "FormatText": {
+                "PlainText": "Approved results by batch and source"
+              }
+            },
+            "ChartConfiguration": {
+              "FieldWells": {
+                "TableAggregatedFieldWells": {
+                  "GroupBy": [
+                    {
+                      "CategoricalDimensionField": {
+                        "FieldId": "audit-batch_id",
+                        "Column": {
+                          "DataSetIdentifier": "audit",
+                          "ColumnName": "batch_id"
+                        }
+                      }
+                    },
+                    {
+                      "CategoricalDimensionField": {
+                        "FieldId": "audit-source_name",
+                        "Column": {
+                          "DataSetIdentifier": "audit",
+                          "ColumnName": "source_name"
+                        }
+                      }
+                    },
+                    {
+                      "CategoricalDimensionField": {
+                        "FieldId": "audit-reconciliation",
+                        "Column": {
+                          "DataSetIdentifier": "audit",
+                          "ColumnName": "reconciliation"
+                        }
+                      }
+                    },
+                    {
+                      "CategoricalDimensionField": {
+                        "FieldId": "audit-approved",
+                        "Column": {
+                          "DataSetIdentifier": "audit",
+                          "ColumnName": "approved"
+                        }
+                      }
+                    },
+                    {
+                      "CategoricalDimensionField": {
+                        "FieldId": "audit-freshness",
+                        "Column": {
+                          "DataSetIdentifier": "audit",
+                          "ColumnName": "freshness"
+                        }
+                      }
+                    }
+                  ],
+                  "Values": [
+                    {
+                      "NumericalMeasureField": {
+                        "FieldId": "audit-inserted",
+                        "Column": {
+                          "DataSetIdentifier": "audit",
+                          "ColumnName": "inserted"
+                        },
+                        "AggregationFunction": {
+                          "SimpleNumericalAggregation": "SUM"
+                        }
+                      }
+                    },
+                    {
+                      "NumericalMeasureField": {
+                        "FieldId": "audit-updated",
+                        "Column": {
+                          "DataSetIdentifier": "audit",
+                          "ColumnName": "updated"
+                        },
+                        "AggregationFunction": {
+                          "SimpleNumericalAggregation": "SUM"
+                        }
+                      }
+                    },
+                    {
+                      "NumericalMeasureField": {
+                        "FieldId": "audit-deleted",
+                        "Column": {
+                          "DataSetIdentifier": "audit",
+                          "ColumnName": "deleted"
+                        },
+                        "AggregationFunction": {
+                          "SimpleNumericalAggregation": "SUM"
+                        }
+                      }
+                    },
+                    {
+                      "NumericalMeasureField": {
+                        "FieldId": "audit-quarantined",
+                        "Column": {
+                          "DataSetIdentifier": "audit",
+                          "ColumnName": "quarantined"
+                        },
+                        "AggregationFunction": {
+                          "SimpleNumericalAggregation": "SUM"
+                        }
+                      }
+                    },
+                    {
+                      "NumericalMeasureField": {
+                        "FieldId": "audit-production",
+                        "Column": {
+                          "DataSetIdentifier": "audit",
+                          "ColumnName": "production"
+                        },
+                        "AggregationFunction": {
+                          "SimpleNumericalAggregation": "MAX"
+                        }
+                      }
+                    },
+                    {
+                      "NumericalMeasureField": {
+                        "FieldId": "audit-sales",
+                        "Column": {
+                          "DataSetIdentifier": "audit",
+                          "ColumnName": "sales"
+                        },
+                        "AggregationFunction": {
+                          "SimpleNumericalAggregation": "MAX"
+                        }
+                      }
+                    },
+                    {
+                      "NumericalMeasureField": {
+                        "FieldId": "audit-revenue",
+                        "Column": {
+                          "DataSetIdentifier": "audit",
+                          "ColumnName": "revenue"
+                        },
+                        "AggregationFunction": {
+                          "SimpleNumericalAggregation": "MAX"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ],
+      "FilterControls": [
+        {
+          "Dropdown": {
+            "FilterControlId": "ctrl-audit-filter-batch_id",
+            "SourceFilterId": "audit-filter-batch_id",
+            "Title": "Batch Id",
+            "Type": "MULTI_SELECT"
+          }
+        },
+        {
+          "Dropdown": {
+            "FilterControlId": "ctrl-audit-filter-source_name",
+            "SourceFilterId": "audit-filter-source_name",
+            "Title": "Source Name",
+            "Type": "MULTI_SELECT"
+          }
+        }
+      ],
+      "Layouts": [
+        {
+          "Configuration": {
+            "GridLayout": {
+              "Elements": [
+                {
+                  "ElementId": "ctrl-audit-filter-batch_id",
+                  "ElementType": "FILTER_CONTROL",
+                  "ColumnIndex": 0,
+                  "RowIndex": 0,
+                  "ColumnSpan": 18,
+                  "RowSpan": 3
+                },
+                {
+                  "ElementId": "ctrl-audit-filter-source_name",
+                  "ElementType": "FILTER_CONTROL",
+                  "ColumnIndex": 18,
+                  "RowIndex": 0,
+                  "ColumnSpan": 18,
+                  "RowSpan": 3
+                },
+                {
+                  "ElementId": "ledger",
+                  "ElementType": "VISUAL",
+                  "ColumnIndex": 0,
+                  "RowIndex": 3,
+                  "ColumnSpan": 36,
+                  "RowSpan": 14
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "FilterGroups": [
+    {
+      "FilterGroupId": "group-manufacturing-filter-plant",
+      "Status": "ENABLED",
+      "CrossDataset": "SINGLE_DATASET",
+      "ScopeConfiguration": {
+        "SelectedSheets": {
+          "SheetVisualScopingConfigurations": [
+            {
+              "SheetId": "manufacturing",
+              "Scope": "ALL_VISUALS"
+            }
+          ]
+        }
+      },
+      "Filters": [
+        {
+          "CategoryFilter": {
+            "FilterId": "manufacturing-filter-plant",
+            "Column": {
+              "DataSetIdentifier": "manufacturing",
+              "ColumnName": "plant"
+            },
+            "Configuration": {
+              "FilterListConfiguration": {
+                "MatchOperator": "CONTAINS",
+                "SelectAllOptions": "FILTER_ALL_VALUES",
+                "NullOption": "ALL_VALUES"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "FilterGroupId": "group-manufacturing-filter-model",
+      "Status": "ENABLED",
+      "CrossDataset": "SINGLE_DATASET",
+      "ScopeConfiguration": {
+        "SelectedSheets": {
+          "SheetVisualScopingConfigurations": [
+            {
+              "SheetId": "manufacturing",
+              "Scope": "ALL_VISUALS"
+            }
+          ]
+        }
+      },
+      "Filters": [
+        {
+          "CategoryFilter": {
+            "FilterId": "manufacturing-filter-model",
+            "Column": {
+              "DataSetIdentifier": "manufacturing",
+              "ColumnName": "model"
+            },
+            "Configuration": {
+              "FilterListConfiguration": {
+                "MatchOperator": "CONTAINS",
+                "SelectAllOptions": "FILTER_ALL_VALUES",
+                "NullOption": "ALL_VALUES"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "FilterGroupId": "group-manufacturing-filter-completed",
+      "Status": "ENABLED",
+      "CrossDataset": "SINGLE_DATASET",
+      "ScopeConfiguration": {
+        "SelectedSheets": {
+          "SheetVisualScopingConfigurations": [
+            {
+              "SheetId": "manufacturing",
+              "Scope": "ALL_VISUALS"
+            }
+          ]
+        }
+      },
+      "Filters": [
+        {
+          "CategoryFilter": {
+            "FilterId": "manufacturing-filter-completed",
+            "Column": {
+              "DataSetIdentifier": "manufacturing",
+              "ColumnName": "completed"
+            },
+            "Configuration": {
+              "FilterListConfiguration": {
+                "MatchOperator": "CONTAINS",
+                "SelectAllOptions": "FILTER_ALL_VALUES",
+                "NullOption": "ALL_VALUES"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "FilterGroupId": "group-sales-filter-region",
+      "Status": "ENABLED",
+      "CrossDataset": "SINGLE_DATASET",
+      "ScopeConfiguration": {
+        "SelectedSheets": {
+          "SheetVisualScopingConfigurations": [
+            {
+              "SheetId": "sales",
+              "Scope": "ALL_VISUALS"
+            }
+          ]
+        }
+      },
+      "Filters": [
+        {
+          "CategoryFilter": {
+            "FilterId": "sales-filter-region",
+            "Column": {
+              "DataSetIdentifier": "sales",
+              "ColumnName": "region"
+            },
+            "Configuration": {
+              "FilterListConfiguration": {
+                "MatchOperator": "CONTAINS",
+                "SelectAllOptions": "FILTER_ALL_VALUES",
+                "NullOption": "ALL_VALUES"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "FilterGroupId": "group-sales-filter-dealer",
+      "Status": "ENABLED",
+      "CrossDataset": "SINGLE_DATASET",
+      "ScopeConfiguration": {
+        "SelectedSheets": {
+          "SheetVisualScopingConfigurations": [
+            {
+              "SheetId": "sales",
+              "Scope": "ALL_VISUALS"
+            }
+          ]
+        }
+      },
+      "Filters": [
+        {
+          "CategoryFilter": {
+            "FilterId": "sales-filter-dealer",
+            "Column": {
+              "DataSetIdentifier": "sales",
+              "ColumnName": "dealer"
+            },
+            "Configuration": {
+              "FilterListConfiguration": {
+                "MatchOperator": "CONTAINS",
+                "SelectAllOptions": "FILTER_ALL_VALUES",
+                "NullOption": "ALL_VALUES"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "FilterGroupId": "group-sales-filter-model",
+      "Status": "ENABLED",
+      "CrossDataset": "SINGLE_DATASET",
+      "ScopeConfiguration": {
+        "SelectedSheets": {
+          "SheetVisualScopingConfigurations": [
+            {
+              "SheetId": "sales",
+              "Scope": "ALL_VISUALS"
+            }
+          ]
+        }
+      },
+      "Filters": [
+        {
+          "CategoryFilter": {
+            "FilterId": "sales-filter-model",
+            "Column": {
+              "DataSetIdentifier": "sales",
+              "ColumnName": "model"
+            },
+            "Configuration": {
+              "FilterListConfiguration": {
+                "MatchOperator": "CONTAINS",
+                "SelectAllOptions": "FILTER_ALL_VALUES",
+                "NullOption": "ALL_VALUES"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "FilterGroupId": "group-sales-filter-invoiced",
+      "Status": "ENABLED",
+      "CrossDataset": "SINGLE_DATASET",
+      "ScopeConfiguration": {
+        "SelectedSheets": {
+          "SheetVisualScopingConfigurations": [
+            {
+              "SheetId": "sales",
+              "Scope": "ALL_VISUALS"
+            }
+          ]
+        }
+      },
+      "Filters": [
+        {
+          "CategoryFilter": {
+            "FilterId": "sales-filter-invoiced",
+            "Column": {
+              "DataSetIdentifier": "sales",
+              "ColumnName": "invoiced"
+            },
+            "Configuration": {
+              "FilterListConfiguration": {
+                "MatchOperator": "CONTAINS",
+                "SelectAllOptions": "FILTER_ALL_VALUES",
+                "NullOption": "ALL_VALUES"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "FilterGroupId": "group-audit-filter-batch_id",
+      "Status": "ENABLED",
+      "CrossDataset": "SINGLE_DATASET",
+      "ScopeConfiguration": {
+        "SelectedSheets": {
+          "SheetVisualScopingConfigurations": [
+            {
+              "SheetId": "audit",
+              "Scope": "ALL_VISUALS"
+            }
+          ]
+        }
+      },
+      "Filters": [
+        {
+          "CategoryFilter": {
+            "FilterId": "audit-filter-batch_id",
+            "Column": {
+              "DataSetIdentifier": "audit",
+              "ColumnName": "batch_id"
+            },
+            "Configuration": {
+              "FilterListConfiguration": {
+                "MatchOperator": "CONTAINS",
+                "SelectAllOptions": "FILTER_ALL_VALUES",
+                "NullOption": "ALL_VALUES"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "FilterGroupId": "group-audit-filter-source_name",
+      "Status": "ENABLED",
+      "CrossDataset": "SINGLE_DATASET",
+      "ScopeConfiguration": {
+        "SelectedSheets": {
+          "SheetVisualScopingConfigurations": [
+            {
+              "SheetId": "audit",
+              "Scope": "ALL_VISUALS"
+            }
+          ]
+        }
+      },
+      "Filters": [
+        {
+          "CategoryFilter": {
+            "FilterId": "audit-filter-source_name",
+            "Column": {
+              "DataSetIdentifier": "audit",
+              "ColumnName": "source_name"
+            },
+            "Configuration": {
+              "FilterListConfiguration": {
+                "MatchOperator": "CONTAINS",
+                "SelectAllOptions": "FILTER_ALL_VALUES",
+                "NullOption": "ALL_VALUES"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

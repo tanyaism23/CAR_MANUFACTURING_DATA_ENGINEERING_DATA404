@@ -20,3 +20,5 @@ crash.log
 *.zip
 *.log
 reports/live/
+.ruff_cache/
+*.tfstate.lock.info
